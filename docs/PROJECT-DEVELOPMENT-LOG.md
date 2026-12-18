@@ -1,8 +1,8 @@
 # 📜 บันทึกประวัติการพัฒนาระบบ (Project Development & Engineering Log)
-> **โครงการ:** Draftly — Content Production Management System (ระบบจัดการกระบวนการผลิตสื่อครบวงจร)  
-> **เส้นทางโปรเจกต์:** `d:\Content-Management-System`  
-> **ผู้พัฒนา:** คุณ (Developer) & Antigravity (Senior AI Mentor / Pair Programmer)  
-> **อัปเดตล่าสุด:** 3 พฤศจิกายน 2026 เวลา 17:45 น.  
+> **โครงการ:** AI-Powered Project Management System (ปรับทิศทางจาก Draftly v1 — Content Production Management System)  
+> **เส้นทางโปรเจกต์:** `d:\project-management-system`  
+> **ผู้พัฒนา:** Developer 1 & Developer 2 (ร่วมกับ Antigravity Pair Programmer)  
+> **อัปเดตล่าสุด:** 18 ธันวาคม 2026 เวลา 13:45 น.  
 
 ---
 
@@ -61,6 +61,15 @@
 | **3 พ.ย. 2026 (20:40 น.)** | [Phase 49: การจัดทำชุดพร้อมใช้สำหรับ AI บนเครื่องอื่น และแพ็กเกจทักษะพกพา](#phase-49-cross-pc-ai-setup-and-skills-package) | สำเร็จ ✅ |
 | **4 พ.ย. 2026 (00:05 น.)** | [Phase 50: ปรับปรุง UI แยกงานส่วนบุคคล คิวอนุมัติงาน และกิจกรรมทีมตามมาตรฐาน SRS และ 5 ตำแหน่งหลัก](#phase-50-ui-clarity-and-srs-alignment) | สำเร็จ ✅ |
 | **4 พ.ย. 2026 (05:00 น.)** | [Phase 51: การออกแบบและสร้างฐานข้อมูลใหม่จากศูนย์, เสถียรภาพแบ็กเอนด์, จัดระเบียบ UI/UX และ E2E Robot Framework](#phase-51-clean-schema-redesign-and-e2e-verification) | สำเร็จ ✅ |
+| **18 ธ.ค. 2026 (00:30 น.)** | [Phase 52: ปรับปรุงเอกสาร Markdown ทั้งหมดสู่ AI-Powered Project Management System Blueprint, Phase 0-5, คู่มือ Dev 1/2 และ Autonomous Skills](#phase-52-documentation-pivot-to-ai-project-management-blueprint) | สำเร็จ |
+| **18 ธ.ค. 2026 (01:45 น.)** | [Phase 53: วางโครงสร้างพื้นฐานระบบ (Shared Base + Developer 1 Scope Only: PostgreSQL, FastAPI, React + Vite + TypeScript + Tailwind v4)](#phase-53-minimal-foundational-skeleton) | สำเร็จ |
+| **18 ธ.ค. 2026 (02:45 น.)** | [Phase 54: จัดระเบียบโครงสร้างโฟลเดอร์ตาม Blueprint Section 6 และจัดกลุ่มเอกสาร Legacy เข้า `docs/legacy/`](#phase-54-folder-organization-and-legacy-archive) | สำเร็จ |
+| **18 ธ.ค. 2026 (02:55 น.)** | [Phase 55: สำรอง Draftly v1 ลง Git Branch `archive/draftly-v1` และย้าย `master/`, `tests/`, `requirements.txt` เข้า `legacy/`](#phase-55-archive-branch-and-legacy-root-cleanup) | สำเร็จ |
+| **18 ธ.ค. 2026 (03:05 น.)** | [Phase 56: รวมโครงสร้างระบบใหม่ไว้ในโฟลเดอร์เดียว `project-management-system/` และสร้าง `backend/.venv` ใหม่](#phase-56-consolidated-project-folder) | สำเร็จ |
+| **18 ธ.ค. 2026 (03:15 น.)** | [Phase 57: เปลี่ยนชื่อโฟลเดอร์ระบบใหม่เป็น `PMS-master/` และกำหนดชื่อ GitHub Repository เป็น `project-management-system`](#phase-57-rename-folder-to-pms-master) | สำเร็จ |
+| **18 ธ.ค. 2026 (09:02 น.)** | [Phase 58: รีสร้าง `PMS-master/backend/.venv`, ติดตั้ง Dependencies และทดสอบ Backend/Frontend Foundation](#phase-58-venv-rebuild-and-stack-verification) | สำเร็จ |
+| **18 ธ.ค. 2026 (13:30 น.)** | [Phase 59: สร้าง Mockup Data (50+ เรคคอร์ด/ตาราง) จาก Data Dictionary และ ERD เดิม (Draftly v1) เป็นไฟล์ Excel](#phase-59-legacy-data-dictionary-mockup-excel) | สำเร็จ |
+| **18 ธ.ค. 2026 (13:45 น.)** | [Phase 60: อัปเดต `.gitignore` และ Push โครงฐาน `PMS-master/` + `archive/draftly-v1` สู่ GitHub สำหรับ Developer 2](#phase-60-git-push-dev2-handoff) | สำเร็จ |
 
 ---
 
@@ -2640,3 +2649,264 @@ $$\text{bottomPadding} = \max(\text{insets.bottom},\; \text{isAndroid} \mathbin{
    - ไฟล์ `PROJECT-HANDOVER.md` ยังคงสถานะถูกละเว้นและไม่ถูกติดตามใน Git (`!! PROJECT-HANDOVER.md` ตาม `.gitignore:67`) โดยไม่มีการแก้ไขหรือแตะต้องใดๆ ทั้งสิ้น
    - ไม่มีการนำโค้ดเก่าที่ถูกลบไปแล้วกลับมาใช้ใหม่
    - ไม่มีการใช้อีโมจิฟุ่มเฟือยหรือข้อความยกยอ AI ในโค้ดและเอกสาร
+
+---
+
+## Phase 52: การปรับปรุงเอกสาร Markdown ทั้งหมดสู่ AI-Powered Project Management System Blueprint, Phase 0-5, คู่มือ Dev 1/2 และ Autonomous Skills
+> **ช่วงเวลาดำเนินงาน:** 18 ธันวาคม 2026 (00:00 - 00:30 น.)  
+> **ขอบเขต:** Documentation Pivot (`.md` + Dual Development Logs) โดยคงโค้ด `master/` เป็น Legacy Reference และไม่แตะต้อง `PROJECT-HANDOVER.md`
+
+### 52.1 การปรับโครงสร้างเอกสารหลักและกฎระบบ Autonomous Skills (Wave 1)
+1. **สร้าง Workspace Rule สำหรับเรียกใช้ Skills อัตโนมัติ**:
+   - สร้าง `.agents/rules/auto-skills.md` และ `tools/ai-skills/rules/auto-skills.md` เพื่อกำหนดตาราง Auto-Routing ให้ AI เลือกโหลด `SKILL.md` ที่ติดตั้งไว้ (`ponytail`, `lean-build`, `investigate-first`, `surgical-patch`, `safe-refactor`, `migration`, `ui-styling`, `design-system`, `ui-ux-pro-max`, `ui-unslop`, `design-taste-frontend`, `diagram-design`, `ponytail-review`, `ponytail-audit`, `caveman-review`, `verify-and-stop`, `humanizer`, `slides`, `caveman-commit`, `draftly-portable`, `task-observer`, `hf-cli`) โดยยึด Prime Directives ใน `AGENTS.md` เป็นอันดับหนึ่ง
+2. **อัปเดตเอกสารหลักที่ Root (5 ไฟล์)**:
+   - ปรับ `AGENTS.md`, `AI-MEMORY.md`, `AI-PORTABLE-PROMPT.md`, `PROJECT.md` และ `README.md` สู่ระบบ **AI-Powered Project Management System** (React + Vite + TypeScript / Python + FastAPI + SQLAlchemy + Alembic / PostgreSQL / scikit-learn) พร้อมเพิ่ม 6 กฎวิศวกรรม (Backend-First Security, Incremental Module Delivery, API Contract & Migration Coordination, AI Anti-Data-Leakage, Legacy Boundary `master/`, Definition of Done Gate)
+   ```diff
+   // AGENTS.md
+   - Welcome, AI Agent. This repository contains the Draftly Content Production Management System.
+   + Welcome, AI Agent. This repository is pivoting to the AI-Powered Project Management System.
+   + ## 2. Engineering & AI Guardrails (Backend-First Security, Incremental Delivery, Anti-Data-Leakage, Legacy Boundary)
+   + ## 3. Autonomous Skill Selection (.agents/rules/auto-skills.md)
+   ```
+
+### 52.2 การสร้าง Blueprint, เอกสารวิศวกรรมกลาง, คู่มือแยกงาน 2 คน และเอกสารปี 4 (Wave 2)
+1. **บันทึก Blueprint ต้นฉบับและเอกสารกลาง 9 ไฟล์ใน `docs/`**:
+   - สร้าง `docs/PROJECT-BLUEPRINT.md`, `docs/requirements.md`, `docs/system-architecture.md`, `docs/database-erd.md`, `docs/api-contract.md`, `docs/ai-research-methodology.md`, `docs/data-dictionary.md`, `docs/testing-plan.md`, `docs/roadmap.md`
+2. **แบ่ง Phase 0–5 และสร้างไฟล์คู่มือแยกงาน 2 คน (`docs/team/`)**:
+   - สร้าง `docs/team/DEV-1-PLATFORM-SAAS.md` (Platform, Workspace, RBAC, Invitations, Subscription + Prompt พร้อมใช้)
+   - สร้าง `docs/team/DEV-2-PROJECT-AI.md` (Projects, Tasks, Kanban, Workflow, Review, Time Tracking, Notification Service, ML Pipeline + Prompt พร้อมใช้)
+   - สร้าง `docs/team/SHARED-CONTRACT-AND-HANDOFF.md` (Shared Core Files, Notification Event Contract, RBAC/Entitlement Guards, Alembic Protocol, Checkpoints)
+3. **ปรับเอกสาร `docs/year-4-capstone/` ทั้ง 6 ไฟล์**:
+   - ปรับ `01` ถึง `06` ให้สอดคล้องกับ Scope 3 กลุ่ม, Descriptive Analytics, AI 2/3, External Links/Attachments และ PostgreSQL + SQLAlchemy + Alembic
+
+### 52.3 การปรับปรุงเอกสารวิชาการ, ทดสอบ, คู่มือ Legacy และ Skills พกพา (Wave 3 & Wave 4)
+1. **เอกสารวิชาการ `docs/academic/` (12 ไฟล์)**:
+   - ปรับ `01-Use-Case-Diagram.md` ถึง `12-Automated-Testing-Robot-Framework.md` ให้ตรงกับ 6 Roles, Jira-inspired Web Layout, Modular Monolith, Decoupled Review/Approval, PostgreSQL ERD และ `pytest`/ML Evaluation พร้อมแผนภาพ Mermaid ใหม่
+2. **เอกสารทดสอบ, แผนเฟส และคู่มือ Legacy (`docs/testing/`, `docs/master/`, `docs/learning/`, `master/*/README.md`)**:
+   - ปรับ `TEST_INFRA.md`, `TEST_READY.md`, `Phase-1-Backend.md` ถึง `Phase-4-ContentIntelligence.md`, `Team-Based-Workspace-Architecture-Plan.md`
+   - ติดป้าย `[LEGACY REFERENCE — Draftly v1]` และลิงก์เอกสารปัจจุบันในคู่มือ `How-It-Works-*.md`, `How-To-Run-In-Android-Studio.md`, `Lesson-01..03`, `master/*/README.md` และลบเนื้อหา Legal Check ที่ยกเลิกแล้ว
+   - อัปเดต `.agents/skills/draftly-portable/SKILL.md`, `tools/ai-skills/skills/draftly-portable/SKILL.md` และ `tools/ai-skills/README-SKILLS.md`
+   ```diff
+   // docs/master/How-It-Works-Admin-Contents-Legal.md
+   +> **[LEGACY REFERENCE — Draftly v1]**
+   -# How It Works: Admin Contents & Legal Database
+   +# How It Works: Admin Contents (Legacy Archive)
+   ```
+
+### 52.4 การปรับปรุงแนวทาง PostgreSQL ใน Blueprint
+- ปรับ `PROJECT_BLUEPRINT (1).md` และ `docs/PROJECT-BLUEPRINT.md` (Section 4.3, 4.5, 6, 17, 18) ให้ระบุการติดตั้งและรัน **PostgreSQL แบบ Native บนเครื่อง (`localhost:5432`) เป็นแนวทางหลัก** และคง `docker-compose.yml` เป็นทางเลือกสำหรับ Dev อีกคน
+```diff
+// PROJECT_BLUEPRINT (1).md & docs/PROJECT-BLUEPRINT.md
+- | PostgreSQL | Relational Database |
++ | PostgreSQL | Relational Database (รันแบบ Native บนเครื่องเป็นหลัก หรือผ่าน Docker Compose เป็นทางเลือก) |
+- - Docker Compose สำหรับรัน PostgreSQL และบริการพัฒนา
++ - PostgreSQL (ติดตั้งและรันแบบ Native บนเครื่อง + pgAdmin เป็นแนวทางหลัก) และ Docker Compose (ทางเลือกสำหรับผู้ที่สะดวกใช้ Container)
+```
+
+### 52.5 การตรวจสอบความถูกต้อง (Verification)
+- ยืนยัน `PROJECT-HANDOVER.md` ยังคงสถานะ untracked และ ignored (`!! PROJECT-HANDOVER.md`) ไม่มีการแก้ไขใดๆ
+- ยืนยันการสร้างและแก้ไขเอกสารครบทุกชุดโดยไม่มีการแก้ไขซอร์สโค้ดใน `master/` และไม่มีการ commit/push เข้า Git ตามคำสั่งผู้ใช้
+
+---
+
+## <a id="phase-53-minimal-foundational-skeleton"></a>Phase 53: วางโครงสร้างพื้นฐานระบบ (Shared Base + Developer 1 Scope Only: PostgreSQL, FastAPI, React + Vite + TypeScript + Tailwind v4)
+> **ช่วงเวลาดำเนินงาน:** 18 ธันวาคม 2026 (00:45 - 01:45 น.)  
+> **ขอบเขต:** Minimal Runnable Foundation (Shared Base Infrastructure + Developer 1 Platform & SaaS Placeholders Only) โดยคง `master/` เป็น Legacy Reference และไม่แตะต้อง `PROJECT-HANDOVER.md`
+
+### 53.1 Root Environment & PostgreSQL Scaffold (Milestone M1)
+1. **การกำหนดค่าสภาพแวดล้อมพื้นฐาน (`.env.example` & `docker-compose.yml`):**
+   - สร้าง `.env.example` ที่ Root Directory โดยใช้ค่า Default แบบไม่ระบุข้อมูลลับสำหรับ PostgreSQL แบบ Native บนเครื่อง (`localhost:5432`, ฐานข้อมูล `ai_pm_dev`, `DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/ai_pm_dev`) และ `VITE_API_BASE_URL=http://localhost:8000`
+   - สร้าง `docker-compose.yml` เป็นทางเลือกสำหรับ Developer 2 กำหนดบริการ `postgres` (`postgres:16-alpine`) พร้อม Healthcheck (`pg_isready`) และ Volume `postgres_data`
+2. **โครงสร้างฐานข้อมูลเริ่มต้น (`database/`):**
+   - สร้าง `database/README.md` อธิบายขั้นตอนการเตรียมฐานข้อมูล `ai_pm_dev` ทั้งแบบ Native PostgreSQL บน Windows (`psql`) และแบบ Docker Compose
+   - สร้าง `database/init_local.sql` แบบ Idempotent สำหรับตรวจสอบและสร้างฐานข้อมูล `ai_pm_dev` เมื่อยังไม่มีอยู่
+   - สร้างโฟลเดอร์ `database/seed/` พร้อม `.gitkeep` และ `database/seed/README.md` เพื่อรองรับ Seed Scripts ในเฟสถัดไป
+
+### 53.2 Backend Minimal FastAPI Foundation (Milestone M2)
+1. **สภาพแวดล้อม Python และ Dependencies (`backend/`):**
+   - สร้าง Virtual Environment ที่ `backend/.venv` ด้วย Python `3.15.2`
+   - กำหนดรายการแพ็กเกจใน `backend/requirements.txt`: `fastapi`, `uvicorn`, `pydantic-settings`, `sqlalchemy`, `alembic`, `psycopg[binary]`, `pytest`, `httpx`, `pyyaml`
+2. **โครงสร้างแกนกลางของแอปพลิเคชัน (`backend/app/`):**
+   - `app/core/config.py`: โหลดค่าคอนฟิกผ่าน `Settings(BaseSettings)` รองรับ `.env` และแปลง `CORS_ORIGINS` เป็นรายการ Origins
+   - `app/database/base.py` และ `app/database/session.py`: กำหนด `Base(DeclarativeBase)`, `engine`, `SessionLocal`, และ `get_db()` โดยไม่เปิดการเชื่อมต่อ TCP ไปยัง PostgreSQL ขณะ Startup เพื่อให้อ่าน `/health` และ `/docs` ได้แม้ยังไม่ได้เปิดบริการฐานข้อมูล
+   - `app/main.py`, `app/api/v1/router.py`, และ `app/api/v1/endpoints/health.py`: ตั้งค่า FastAPI พร้อม `CORSMiddleware`, Endpoint `GET /health`, `GET /api/v1/health`, และ Swagger UI ที่ `GET /docs`
+   - `alembic.ini` และ `alembic/` (`env.py`, `script.py.mako`, `versions/.gitkeep`): ตั้งค่า Alembic เชื่อมโยง `Base` และ `settings.DATABASE_URL`
+3. **โครงสร้างโมดูลเฉพาะขอบเขต Developer 1 (`backend/app/modules/`) และชุดทดสอบเริ่มต้น:**
+   - สร้าง Package Placeholders เฉพาะโมดูลของ Dev 1 เท่านั้น: `auth`, `workspace`, `member`, `permission`, `invitation`, `subscription`
+   - สร้าง `backend/tests/test_health.py` สำหรับตรวจสอบ `GET /health`, `GET /api/v1/health`, และ `GET /docs` ด้วย `TestClient`
+
+### 53.3 Frontend Minimal React + Vite + TypeScript + Tailwind CSS v4 Shell (Milestone M3)
+1. **โครงสร้างโปรเจกต์และเครื่องมือ (`frontend/`):**
+   - สร้าง `package.json`, `index.html`, `vite.config.ts` (เปิดใช้งาน `@vitejs/plugin-react` และ `@tailwindcss/vite`), `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json`, `eslint.config.js`, `src/vite-env.d.ts`, `src/index.css` (`@import "tailwindcss";`)
+2. **Shell, Routing, API Client และ Types (`frontend/src/`):**
+   - `src/types/common.ts`: กำหนด Type `HealthStatus` และ `ApiError`
+   - `src/services/api.ts`: ฟังก์ชัน `fetchHealth()` เชื่อมต่อ `VITE_API_BASE_URL` พร้อมการจัดการสถานะเมื่อ Backend ออฟไลน์
+   - `src/components/layout/AppShell.tsx`: โครงหน้าต่างหลัก (Topbar + Left Sidebar) ที่แสดงเฉพาะเมนูพื้นฐานของ Developer 1 (Foundation Overview, Workspace, Members, Permissions, Invitations, Subscription)
+   - `src/routes/AppRoutes.tsx` และ `src/App.tsx`: จัดการเส้นทางหน้า Foundation Status และหน้า Placeholder ของโมดูล Dev 1
+3. **โมดูลเฉพาะขอบเขต Developer 1 (`frontend/src/features/`):**
+   - สร้าง Feature Placeholders เฉพาะ: `auth`, `workspace`, `members`, `permissions`, `invitations`, `subscription`
+
+### 53.4 การแยกขอบเขต (Strict Isolation) และสถานะการตรวจสอบ (Verification Status)
+1. **รายการที่ตรวจสอบแล้ว (Verified):**
+   - `docker-compose.yml` ผ่านการตรวจสอบโครงสร้าง YAML Syntax (`PyYAML`)
+   - โค้ด Python ใน `backend/app`, `backend/alembic`, และ `backend/tests` ผ่าน `compileall` (Exit Code 0) และการอ่านค่าคอนฟิก `backend/alembic.ini` ผ่าน `configparser`
+   - ยืนยันการแยกขอบเขต Dev 1 อย่างเคร่งครัด: ไม่มีโฟลเดอร์ ไฟล์ Route หรือ Import ของงาน Developer 2 และส่วนเสริมที่อยู่นอกขอบเขต (`project`, `projects`, `task`, `tasks`, `kanban`, `workflow`, `review`, `tracking`, `notification`, `notifications`, `ai`, `template`, `mobile`) ใน `backend/` และ `frontend/`
+   - ยืนยันว่า `master/` และ `PROJECT-HANDOVER.md` ไม่ถูกแก้ไข ไม่มีการใช้ Decorative Emojis ในไฟล์ที่สร้างใหม่ และไม่มีการ Commit/Push เข้า Git
+2. **รายการที่รอการรันในสภาพแวดล้อม Local ที่เชื่อมต่อเครือข่ายได้ (Pending Local Unsandboxed Execution):**
+   - เนื่องจากการรันคำสั่งภายใน Sandbox บล็อกการResolve DNS ออกไปยัง PyPI และ npm Registry (และการขออนุมัติ `BypassSandbox` หมดเวลารอ) จึงยังไม่ได้ติดตั้ง Dependencies และรัน Runtime Verification ในขั้นนี้
+   - **Backend Pending:** `.\backend\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt`, `.\backend\.venv\Scripts\python.exe -m pytest backend/tests -v`, และการทดสอบเปิด Uvicorn ตรวจสอบ HTTP 200 บน `/health` และ `/docs`
+   - **Frontend Pending:** `npm --prefix frontend install`, `npm --prefix frontend run lint`, และ `npm --prefix frontend run build`
+
+---
+
+## <a id="phase-54-folder-organization-and-legacy-archive"></a>Phase 54: จัดระเบียบโครงสร้างโฟลเดอร์ตาม Blueprint Section 6 และจัดกลุ่มเอกสาร Legacy เข้า `docs/legacy/`
+> **ช่วงเวลาดำเนินงาน:** 18 ธันวาคม 2026 (02:35 - 02:45 น.)  
+> **ขอบเขต:** Repository Folder Cleanup (ลบไฟล์ซ้ำที่ Root, เติมโฟลเดอร์ฐานที่ขาดใน `backend/`/`frontend/`/`mobile/`, ล้าง `__pycache__`, และแยกเอกสาร/สื่อ Legacy เข้า `docs/legacy/`) โดยคง `master/` ไว้ที่เดิมและไม่แตะต้อง `PROJECT-HANDOVER.md`
+
+### 54.1 การทำความสะอาด Root และเติมโครงสร้างพื้นฐานตาม Blueprint Section 6
+1. **ตรวจสอบและลบไฟล์ซ้ำที่ Root**:
+   - เปรียบเทียบแฮชและเนื้อหาของ `PROJECT_BLUEPRINT (1).md` กับ `docs/PROJECT-BLUEPRINT.md` ปรับข้อความเล็กน้อยให้ตรงกัน (`R-squared (R²)`) แล้วลบไฟล์ซ้ำ `PROJECT_BLUEPRINT (1).md` ออกจาก Root
+2. **เติมโฟลเดอร์ฐานที่ยังขาด (เฉพาะ Shared + Dev 1 — ไม่สร้างไฟล์ของ Dev 2)**:
+   - `backend/app/models/__init__.py` และ `backend/app/schemas/__init__.py`
+   - `frontend/public/.gitkeep` และ `frontend/src/{assets,components/ui,components/shared,pages,hooks,utils}/.gitkeep`
+   - `mobile/README.md` (Placeholder สำหรับ React Native + Expo ในระยะถัดไปหลัง Web เสถียร)
+3. **ล้าง `__pycache__` ใน `backend/`**:
+   - ลบโฟลเดอร์ `__pycache__` ภายใต้ `backend/app`, `backend/alembic`, `backend/tests` (คง `backend/.venv` ไว้ตามเดิม)
+
+### 54.2 การแยกเอกสารและสื่อ Draftly v1 เข้า `docs/legacy/`
+- ย้าย `docs/learning/`, `docs/screenshots/`, `docs/videos/` และคู่มือ `docs/master/How-*.md` (11 ไฟล์) ไปรวมใน `docs/legacy/` (`guides/`, `learning/`, `screenshots/`, `videos/`) พร้อมสร้าง `docs/legacy/README.md`
+- คงเฉพาะแผนงานหลัก 5 ไฟล์ใน `docs/master/` (`Phase-1-Backend.md` ถึง `Phase-4-ContentIntelligence.md`, `Team-Based-Workspace-Architecture-Plan.md`) และอัปเดต Relative Links ในเอกสารที่ย้ายทั้ง 14 ไฟล์ รวมถึง `README.md` ให้ถูกต้องครบถ้วน
+```diff
+// โครงสร้าง docs/ หลังจัดระเบียบ
+- docs/{learning,screenshots,videos} + docs/master/How-*.md (ปนกับแผน Phase 1-4)
++ docs/legacy/{guides,learning,screenshots,videos,README.md}
++ docs/master/{Phase-1..4,Team-Based-Workspace-Architecture-Plan.md}
++ mobile/README.md, backend/app/{models,schemas}/__init__.py, frontend/src/{assets,components/ui,components/shared,pages,hooks,utils}/.gitkeep
+```
+
+---
+
+## <a id="phase-55-archive-branch-and-legacy-root-cleanup"></a>Phase 55: สำรอง Draftly v1 ลง Git Branch `archive/draftly-v1` และย้าย `master/`, `tests/`, `requirements.txt` เข้า `legacy/`
+> **ช่วงเวลาดำเนินงาน:** 18 ธันวาคม 2026 (02:45 - 02:55 น.)  
+> **ขอบเขต:** Legacy Code Archival & Root Cleanup (สร้าง Git branch `archive/draftly-v1` ชี้ที่ `e4c3854` และย้ายซอร์สโค้ด/เทสต์เดิมเข้า `legacy/`) โดยไม่แก้โค้ดระบบเดิม ไม่แตะต้อง `PROJECT-HANDOVER.md` และยังไม่ commit/push
+
+### 55.1 การสำรอง Branch และการย้ายไฟล์เข้า `legacy/`
+1. **Git Archive Branch**:
+   - สร้าง Branch `archive/draftly-v1` ชี้ที่ commit `e4c3854` เพื่อเก็บ Snapshot ฉบับสมบูรณ์ของ Draftly v1 ไว้ในประวัติ Git
+2. **จัดกลุ่มซอร์สโค้ดและชุดทดสอบเดิมไว้ที่ `legacy/`**:
+   - ย้าย `master/` -> `legacy/master/`
+   - ย้าย `tests/` -> `legacy/tests/`
+   - ย้าย `requirements.txt` (Robot Framework เดิม) -> `legacy/requirements.txt`
+   - สร้าง `legacy/README.md` อธิบายโครงสร้างและการอ้างอิง Branch `archive/draftly-v1`
+
+### 55.2 การอัปเดต `.gitignore` และเอกสารอ้างอิง
+- เพิ่ม `legacy/tests/robot/results/` และ `legacy/master/database/backups/` ใน `.gitignore`
+- อัปเดตลิงก์และเส้นทางจาก `master/` เป็น `legacy/master/` ใน `README.md`, `AGENTS.md`, `AI-MEMORY.md`, `AI-PORTABLE-PROMPT.md`, `PROJECT.md`, `docs/legacy/README.md`, `.agents/skills/draftly-portable/SKILL.md`, `tools/ai-skills/skills/draftly-portable/SKILL.md` และ Relative Links ใน `legacy/master/*/README*.md`
+```diff
+// Root Directory Cleanup
+- master/, tests/, requirements.txt (อยู่ที่ Root)
++ legacy/{master/, tests/, requirements.txt, README.md} + Git branch archive/draftly-v1 (e4c3854)
+```
+
+---
+
+## <a id="phase-56-consolidated-project-folder"></a>Phase 56: รวมโครงสร้างระบบใหม่ไว้ในโฟลเดอร์เดียว `project-management-system/` และสร้าง `backend/.venv` ใหม่
+> **ช่วงเวลาดำเนินงาน:** 18 ธันวาคม 2026 (02:55 - 03:05 น.)  
+> **ขอบเขต:** Consolidated Project Folder (`project-management-system/` ประกอบด้วย `frontend/`, `backend/`, `database/`, `mobile/`, `.env.example`, `docker-compose.yml`, `README.md`) โดยคง `docs/`, `.agents/`, `legacy/`, `tools/` ไว้ที่ Root และไม่แตะต้อง `PROJECT-HANDOVER.md`
+
+### 56.1 การรวมโฟลเดอร์ระบบใหม่และการสร้าง Virtual Environment ใหม่
+- สร้าง `project-management-system/` และย้าย `frontend/`, `backend/`, `database/`, `mobile/`, `.env.example`, `docker-compose.yml` เข้าไปรวมไว้ในโฟลเดอร์เดียวตามชื่อโปรเจกต์ใน Blueprint Section 6
+- ลบและสร้าง `project-management-system/backend/.venv` ใหม่ด้วย Python `3.15.2` เพื่อไม่ให้ `pyvenv.cfg` ค้างพาธเก่า
+
+### 56.2 การอัปเดตเอกสารและลิงก์
+- สร้าง `project-management-system/README.md` และอัปเดตคำสั่ง/ลิงก์ใน `project-management-system/mobile/README.md`, `project-management-system/database/README.md`, `README.md`, `AGENTS.md`, `AI-MEMORY.md`, `AI-PORTABLE-PROMPT.md`, `PROJECT.md` และ `draftly-portable/SKILL.md` ทั้ง 2 จุด
+```diff
+// Consolidated Structure
+- frontend/, backend/, database/, mobile/, .env.example, docker-compose.yml (แยกที่ Root)
++ project-management-system/{frontend/, backend/, database/, mobile/, .env.example, docker-compose.yml, README.md}
+```
+
+---
+
+## <a id="phase-57-rename-folder-to-pms-master"></a>Phase 57: เปลี่ยนชื่อโฟลเดอร์ระบบใหม่เป็น `PMS-master/` และกำหนดชื่อ GitHub Repository เป็น `project-management-system`
+> **ช่วงเวลาดำเนินงาน:** 18 ธันวาคม 2026 (03:10 - 03:15 น.)  
+> **ขอบเขต:** เปลี่ยนชื่อโฟลเดอร์ระบบใหม่จาก `project-management-system/` เป็น `PMS-master/`, รีสร้าง `PMS-master/backend/.venv` ใหม่, และระบุชื่อ GitHub Repository เป็น `project-management-system` ในเอกสารทั้งหมด (ไม่แตะ `PROJECT-HANDOVER.md` และไม่แก้ `git remote` / push โดยพลการ)
+
+### 57.1 การเปลี่ยนชื่อโฟลเดอร์และอัปเดตเอกสาร
+- เปลี่ยนชื่อ `project-management-system/` -> `PMS-master/` และรีสร้าง `PMS-master/backend/.venv` ด้วย Python `3.15.2`
+- อัปเดตพาธและระบุชื่อ GitHub Repository (`project-management-system`) ใน `PMS-master/README.md`, `PMS-master/database/README.md`, `README.md`, `AGENTS.md`, `AI-MEMORY.md`, `AI-PORTABLE-PROMPT.md`, `PROJECT.md` และ `draftly-portable/SKILL.md` ทั้ง 2 จุด
+- เปลี่ยนชื่อโฟลเดอร์หลักบนเครื่องจาก `d:\Content-Management-System` เป็น `d:\project-management-system` (ให้ตรงกับ GitHub remote `https://github.com/Starlight142/project-management-system.git`) พร้อมอัปเดตพาธหลักใน `README.md`, `docs/PROJECT-DEVELOPMENT-LOG.md` และ `docs/PROJECT-DEVELOPMENT-LOG.html`
+```diff
+// Workspace & GitHub Naming Convention
+- Folder: project-management-system/
++ Folder: PMS-master/ (Target GitHub Repository Name: project-management-system)
+```
+
+---
+
+## <a id="phase-58-venv-rebuild-and-stack-verification"></a>Phase 58: รีสร้าง `PMS-master/backend/.venv`, ติดตั้ง Dependencies และทดสอบ Backend/Frontend Foundation
+> **ช่วงเวลาดำเนินงาน:** 18 ธันวาคม 2026 (08:54 - 09:02 น.)  
+> **ขอบเขต:** Environment Rebuild & Runtime Verification (Developer 1 Scope Only: `PMS-master/backend/` และ `PMS-master/frontend/`) โดยไม่สร้าง/แก้ไขโมดูลของ Dev 2, ไม่แตะ `PROJECT-HANDOVER.md`, และยังไม่ commit/push เข้า Git
+
+### 58.1 การรีสร้าง Python Virtual Environment (`PMS-master/backend/.venv`)
+- ลบ `PMS-master/backend/.venv` เดิมที่ `pyvenv.cfg` ยังอ้างอิงพาธ `d:\Content-Management-System\PMS-master\backend\.venv`
+- สร้าง Virtual Environment ใหม่ด้วย Python `3.15.2` (`C:\Python315\python.exe -m venv D:\project-management-system\PMS-master\backend\.venv`) และตรวจสอบ `pyvenv.cfg` ให้ชี้ที่ `D:\project-management-system\PMS-master\backend\.venv` อย่างถูกต้อง
+
+### 58.2 การติดตั้ง Dependencies และทดสอบ Backend (`FastAPI` + `pytest` + `Uvicorn`)
+- ติดตั้งแพ็กเกจทั้งหมดจาก `PMS-master/backend/requirements.txt` (`fastapi 0.168.2`, `uvicorn 0.58.0`, `pydantic-settings 2.16.4`, `sqlalchemy 2.1.10`, `alembic 1.20.1`, `psycopg 3.3.10`, `psycopg-binary 3.3.10`, `pytest 9.2.0`, `httpx 0.29.0`, `pyyaml 6.0.5`) สำเร็จ (Exit Code 0)
+- รันชุดทดสอบ `.\backend\.venv\Scripts\python.exe -m pytest backend/tests -v`:
+  - `test_health_endpoint`: PASSED
+  - `test_api_v1_health_endpoint`: PASSED
+  - `test_docs_endpoint`: PASSED
+  - สรุปผล: **3 passed** (1 warning: `StarletteDeprecationWarning` จาก `TestClient`/`httpx`)
+- ทดสอบสตาร์ท Uvicorn (`app.main:app --app-dir backend`) และเรียกตรวจ Endpoint จริง:
+  - `GET /health` -> HTTP `200` (`{"status":"ok","service":"backend","environment":"development","database_driver":"postgresql"}`)
+  - `GET /docs` -> HTTP `200`
+
+### 58.3 การติดตั้ง Dependencies, Lint และ Build Frontend (`React` + `Vite` + `TypeScript`)
+- รัน `npm --prefix D:\project-management-system\PMS-master\frontend install`: ติดตั้ง 192 แพ็กเกจ (199 audited, 0 vulnerabilities) และสร้าง `package-lock.json`
+- รัน `npm --prefix D:\project-management-system\PMS-master\frontend run lint` (`eslint .`): ผ่าน 0 errors, 0 warnings (Exit Code 0)
+- รัน `npm --prefix D:\project-management-system\PMS-master\frontend run build` (`tsc -b && vite build`): ผ่านสำเร็จ (`50 modules transformed`, สร้างผลลัพธ์ใน `dist/index.html`, `dist/assets/index-CLioCe71.css`, `dist/assets/index-DD_O0o-N.js` ภายใน 841ms)
+
+---
+
+## <a id="phase-59-legacy-data-dictionary-mockup-excel"></a>Phase 59: สร้าง Mockup Data (50+ เรคคอร์ด/ตาราง) จาก Data Dictionary และ ERD เดิม (Draftly v1) เป็นไฟล์ Excel
+> **ช่วงเวลาดำเนินงาน:** 18 ธันวาคม 2026 (13:21 - 13:30 น.)  
+> **ขอบเขต:** Legacy Draftly v1 Academic Deliverable (`tools/excel/generate_mock_data_50_records.py` -> `docs/academic/spreadsheets/Draftly-Mockup-Data-Dictionary-50Records.xlsx`) โดยไม่แก้ไข `PMS-master/`, ไม่กู้คืนตารางกฎหมายที่ถูกลบ, ไม่แตะ `PROJECT-HANDOVER.md`, และยังไม่ commit/push เข้า Git
+
+### 59.1 การออกแบบชุดข้อมูลจำลองตาม ERD & Data Dictionary เดิม (`SRS-ผลิตสื่อ-สมบูรณ์.docx` บทที่ 2.6 - 2.7)
+- สร้างสคริปต์ Deterministic Generator (`tools/excel/generate_mock_data_50_records.py`, Seed `20261218`) ผลิตไฟล์ Excel `docs/academic/spreadsheets/Draftly-Mockup-Data-Dictionary-50Records.xlsx` ประกอบด้วย 7 Worksheets:
+  - **Overview & Data Dictionary**: สรุป KPI ภาพรวม, ตารางจำแนก Master/Transaction และพจนานุกรมข้อมูลฉบับเต็มครบทุก Attribute (No., Attribute, Description, Type, Length, Null, Key)
+  - **Master Tables (2 ตาราง):**
+    - `TEAMS (Master)`: **50 เรคคอร์ด** (9 คอลัมน์, `_id` PK, `leader -> USERS._id`, `code` และ `joinCode` ไม่ซ้ำ)
+    - `USERS (Master)`: **60 เรคคอร์ด** (15 คอลัมน์, `_id` PK, `teamId -> TEAMS._id`, ครบทั้ง 3 Role: `ADMIN`, `MANAGER`, `MEMBER`)
+  - **Transaction Tables (4 ตาราง):**
+    - `IDEAS (Transaction)`: **55 เรคคอร์ด** (8 คอลัมน์, `_id` PK, `proposedBy -> USERS._id`)
+    - `CONTENTS (Transaction)`: **60 เรคคอร์ด** (17 คอลัมน์, `_id` PK, `createdBy -> USERS._id`, `teamId -> TEAMS._id`, `ideaId -> IDEAS._id` แบบ 1:0..1)
+    - `TASKS (Transaction)`: **75 เรคคอร์ด** (15 คอลัมน์, `_id` PK, `contentId -> CONTENTS._id`, `assignedTo -> USERS._id`, `teamId -> TEAMS._id` ตรงตามชิ้นงานแม่)
+    - `TEAM_ACTIVITIES (Transaction)`: **80 เรคคอร์ด** (10 คอลัมน์, `_id` PK, `teamId -> TEAMS._id`, `actor -> USERS._id`, `entityId` เชื่อมตรงกับ `entityModel`)
+
+### 59.2 การตรวจสอบความถูกต้องของไฟล์ Excel (Automated Verification)
+- รวมข้อมูลจำลองทั้งหมด **380 เรคคอร์ด** (110 Master + 270 Transaction) ทุกตารางมีตั้งแต่ 50 เรคคอร์ดขึ้นไป
+- ตรวจสอบด้วย `openpyxl` ยืนยัน:
+  - คีย์หลัก `_id` เป็น Hex ObjectId 24 หลักและไม่ซ้ำกัน 100% ทุกตาราง
+  - Foreign Key Integrity (`leader`, `teamId`, `proposedBy`, `createdBy`, `ideaId`, `contentId`, `assignedTo`, `actor`, `entityId`) เชื่อมโยงตรง 100%
+  - ปราศจาก Decorative Emojis ในทุกเซลล์ และจัดรูปแบบตารางพร้อม Auto-filter และ Freeze Panes เรียบร้อย
+- หมายเหตุชื่อไฟล์ส่งมอบ: ผู้ใช้เปลี่ยนชื่อไฟล์เป็น `docs/academic/spreadsheets/Draftly-Mockup-Data.xlsx`
+
+---
+
+## <a id="phase-60-git-push-dev2-handoff"></a>Phase 60: อัปเดต `.gitignore` และ Push โครงฐาน `PMS-master/` + `archive/draftly-v1` สู่ GitHub สำหรับ Developer 2
+> **ช่วงเวลาดำเนินงาน:** 18 ธันวาคม 2026 (13:43 - 13:45 น.)  
+> **ขอบเขต:** Git Handoff Preparation & Push (`main` และ `archive/draftly-v1` -> `origin`) โดยคัดกรอง Build/Cache Artifacts (`*.tsbuildinfo`, `.pytest_cache/`) และยืนยันว่า `PROJECT-HANDOVER.md`, `.env`, `.venv/`, `node_modules/`, `dist/` ไม่ถูกติดตาม
+
+### 60.1 การคัดกรอง Cache & Build Artifacts
+- เพิ่ม `*.tsbuildinfo` และ `.pytest_cache/` ใน `.gitignore` เพื่อป้องกันไม่ให้ไฟล์แคชของ TypeScript และ pytest ถูก Commit ขึ้น Repository
+- ยืนยัน `docs/academic/spreadsheets/Draftly-Mockup-Data.xlsx` (เปลี่ยนชื่อจาก `Draftly-Mockup-Data-Dictionary-50Records.xlsx`) ถูกจัดเก็บพร้อมส่งมอบในชุดไฟล์เอกสาร
+
+### 60.2 การ Commit และ Push เพื่อส่งต่อให้ Developer 2
+- ตรวจสอบ `git diff --cached --name-only` ยืนยันไม่มี `PROJECT-HANDOVER.md`, `.env`, `.venv/`, `node_modules/`, `dist/`, หรือ `*.tsbuildinfo`
+- Commit ด้วย Conventional Commits (`feat(bootstrap): add PMS-master foundation and archive Draftly v1`) และ Push ทั้ง Branch `archive/draftly-v1` และ `main` ขึ้น `origin` (`https://github.com/Starlight142/project-management-system.git`) สำหรับ Developer 2 ดึงไปพัฒนาต่อ
+
+
+

@@ -1,31 +1,28 @@
-# Phase 4: Content Intelligence & Integrations
+# Phase 4: AI Intelligence & Research Evaluation
 
-## เป้าหมาย (Goal)
-ทำให้ระบบมีความอัจฉริยะมากขึ้น โดยไม่ต้องอาศัยคนมานั่งเก็บข้อมูลเอง ระบบจะสามารถดึงยอดวิว วิเคราะห์ความนิยม แนะนำคอนเทนต์ใหม่ และป้องกันความผิดพลาดทางกฎหมายได้
+> แผนการดำเนินงาน Phase 4 (ก.ค. – ส.ค. 2027 ตามสมมติฐาน) ครอบคลุม **Milestone M7** และต่อยอดสู่ **Phase 5 (Testing & Final Delivery — M8)**  
+> อ้างอิง [ai-research-methodology.md](../ai-research-methodology.md) และ [PROJECT-BLUEPRINT.md](../PROJECT-BLUEPRINT.md) Section 2.4, 10, 11
 
-## เทคโนโลยีที่ใช้ (Tech Stack)
-- **YouTube Data API v3 & TikTok API**: สำหรับเชื่อมต่อดึงยอดวิว, ไลก์, คอมเมนต์
-- **Node-Cron / Agenda**: สำหรับตั้งเวลารันงานเบื้องหลัง (Background Jobs)
-- **Rule-based Logic**: สำหรับระบบ Recommendation
-- **Cloud Storage (AWS S3 / Google Cloud Storage)**: สำหรับเก็บไฟล์วิดีโอจริง
+---
 
-## สิ่งที่พัฒนาในเฟสนี้
-1. **Data Analytics Pipeline (Cron Jobs)**
-   - ระบบจะทำงานทุกๆ วัน/ชั่วโมง เพื่อดึงยอดวิว (Views), ไลก์, แชร์ จาก YouTube/TikTok
-   - นำข้อมูลมาคำนวณ `Engagement Rate` และ `Average View Duration`
-   - นำข้อมูลมาเก็บเป็น Snapshot ทำให้สามารถดูกราฟการเติบโต (Growth Rate) ได้
+## 1. Deliverables แยกตามผู้พัฒนา
 
-2. **Trend Detection & Recommendations**
-   - นำข้อมูลที่เก็บมาคำนวณ `Trend Score`
-   - ตรวจจับว่า Content Category ไหนมีคนดูเยอะที่สุดในช่วงเวลาไหน (Historical Best Time)
-   - **Recommendation Engine**: ทำงานด้วย Rule-based เช่น *หากวิดีโอหมวดหมู่ IT มียอดเอนเกจเมนต์สูงบนแพลตฟอร์ม TikTok ระบบจะแนะนำให้ทีมทำคอนเทนต์ประเภทนี้เพิ่ม*
+### Developer 1 — AI Visualization & Data Quality Support
+- พัฒนาหรือช่วยปรับแต่ง AI Analytics Visualization บนหน้า Web (`Recharts`)
+- ช่วยตรวจสอบความสมบูรณ์และความถูกต้องของข้อมูล (Data Quality) ที่เชื่อมจากโมดูล Workspace/Member
 
-3. **Legal Check & Compliance (ก่อนเผยแพร่)**
-   - ก่อนที่ Manager จะกด Publish คอนเทนต์ จะต้องผ่านหน้า **Legal Checklist**
-   - เช่น มีการติ๊กยืนยันลิขสิทธิ์เพลง, ยืนยันเรื่อง PDPA หากมีหน้าคนอื่นในคลิป
-   - ข้อมูลกฎหมายเหล่านี้จะดึงมาจากที่ Admin ตั้งค่าไว้ใน Phase 2
+### Developer 2 — ML Training, Evaluation & Prediction API
+- **AI 1: Task Time Estimation**: ทดลอง Linear Regression, Random Forest Regressor, Gradient Boosting Regressor เทียบกับ Baseline (รายงาน `MAE`, `RMSE`, `R2`)
+- **AI 2: Delay Risk Prediction**: ทดลอง Logistic Regression, Random Forest Classifier เทียบกับ Baseline (รายงาน `Precision`, `Recall`, `F1`, `ROC-AUC`/`PR-AUC`)
+- **AI 3: Workflow Recommendation**: ระบบวิเคราะห์คอขวดและเสนอคำแนะนำจากข้อมูลจริงในระบบ
+- เปิดใช้งาน API `/api/v1/ai/estimate`, `/api/v1/ai/delay-risk`, `/api/v1/ai/recommendations` ผ่าน FastAPI Backend
 
-4. **File Storage Management**
-   - พัฒนาตัวอัปโหลดไฟล์วิดีโอหรือรูปภาพ โดยส่งไปเก็บที่ Cloud Storage
-   - Database (`content_file` table) จะเก็บเพียงแค่ URL (Link) ของไฟล์เท่านั้น เพื่อไม่ให้ Database ทำงานหนักเกินไป
+---
 
+## 2. Anti-Data-Leakage & Research Gates
+
+1. ใช้เฉพาะ Feature ที่ทราบ ณ เวลาทำนาย (`T_predict`) ห้ามใช้ข้อมูลหลังจบงาน
+2. แบ่ง Train / Validation / Test ตามลำดับเวลา (`chronological split`)
+3. แยกข้อมูลจริงและข้อมูลสังเคราะห์ชัดเจน รายงานข้อจำกัดของ Dataset อย่างตรงไปตรงมา
+4. ปฏิบัติตามนโยบายความยินยอมและแยกข้อมูลข้าม Workspace ก่อนนำข้อมูลมาฝึกโมเดล
+5. เตรียมเข้าสู่ **Phase 5 (ก.ย. – ต.ค. 2027 | M8)**: User Testing, Permission/Billing Testing, AI Evaluation Report และ Final Demo

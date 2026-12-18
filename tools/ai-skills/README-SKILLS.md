@@ -1,64 +1,46 @@
-# Draftly — AI Skills & Rules Portable Package (README-SKILLS.md)
+# AI-Powered Project Management System — AI Skills & Rules Package (README-SKILLS.md)
 
-ชุดแพ็กเกจทักษะ (Skills) และกฎ (Rules) แบบพกพาสำหรับนำไปติดตั้งและใช้งานร่วมกับ AI Coding Assistant บนเครื่องอื่นหรือโปรเจกต์อื่น
+ชุดแพ็กเกจทักษะ (Skills) และกฎ (Rules) แบบพกพาสำหรับติดตั้งและใช้งานร่วมกับ AI Coding Assistant บนเครื่องพัฒนาของ **Developer 1** และ **Developer 2**
 
 ---
 
-## 1. ทักษะที่บรรจุอยู่ในแพ็กเกจ (Included Skills)
+## 1. ทักษะและกฎที่บรรจุอยู่ในแพ็กเกจ (Workspace Skills & Rules)
 
 | ทักษะ / กฎ | ที่อยู่ไฟล์ | หน้าที่และพฤติกรรม |
 | :--- | :--- | :--- |
-| **`ponytail`** | `skills/ponytail/SKILL.md` | ควบคุม AI ให้เขียนโค้ดสั้น กระชับ ยึดหลัก YAGNI นำโค้ดเดิมมาใช้ซ้ำ ใช้คำสั่งมาตรฐาน ไม่ลง Library ฟุ่มเฟือย |
-| **`diagram-design`** | `skills/diagram-design/SKILL.md` | ออกแบบและสร้างแผนภาพสถาปัตยกรรม/โฟลว์ระบบ 45 รูปแบบในรูปแบบ HTML + Inline SVG ระดับ Editorial |
-| **`draftly-portable`** | `skills/draftly-portable/SKILL.md` | ทักษะสำหรับย้ายเครื่องและตั้งค่าระบบ Draftly (`com.draftly`), ตรวจสอบฐานข้อมูล `content_management`, ผูกพอร์ต ADB และรันชุดทดสอบอัตโนมัติ |
-| **`ponytail.md` (Rule)** | `rules/ponytail.md` | กฎระเบียบข้อบังคับระดับ Workspace สำหรับการพัฒนาโค้ดแบบ Minimalist Engineering |
+| **`auto-skills.md` (Rule)** | `rules/auto-skills.md` | กฎบังคับให้ AI หยิบใช้ทักษะที่ติดตั้งอยู่ทั้งระดับ Workspace และ Global อัตโนมัติตามประเภทงาน โดยไม่ต้องรอผู้ใช้พิมพ์คำสั่ง |
+| **`ponytail.md` (Rule)** | `rules/ponytail.md` | กฎระเบียบข้อบังคับระดับ Workspace สำหรับการพัฒนาโค้ดแบบ Minimalist Engineering (YAGNI, Reuse, Built-in First) |
+| **`ponytail`** | `skills/ponytail/SKILL.md` | ควบคุม AI ให้เขียนโค้ดสั้น กระชับ นำโค้ดเดิมมาใช้ซ้ำ ไม่ลง Library ฟุ่มเฟือย |
+| **`diagram-design`** | `skills/diagram-design/SKILL.md` | ออกแบบและสร้างแผนภาพสถาปัตยกรรม/โฟลว์ระบบในรูปแบบ HTML + Inline SVG ระดับ Editorial |
+| **`draftly-portable`** | `skills/draftly-portable/SKILL.md` | ทักษะสำหรับย้ายเครื่องและตั้งค่าระบบ **AI-Powered Project Management System** (PostgreSQL/FastAPI/React+Vite) พร้อมส่วนอ้างอิง Legacy `master/` |
 
 ---
 
-## 2. วิธีติดตั้งบนเครื่องใหม่แบบอัตโนมัติ (1-Click Install)
+## 2. ทักษะ Global ที่เรียกใช้ร่วมกันอัตโนมัติ (ตาม `auto-skills.md`)
 
-เมื่อย้ายโปรเจกต์ไปยังเครื่องใหม่ สามารถดับเบิลคลิกสคริปต์เพื่อติดตั้งทักษะเข้าสู่ระบบ AI ของเครื่องนั้นได้ทันที:
+- **พัฒนาฟีเจอร์ / แก้บั๊ก / Refactor / Migration**: `lean-build`, `investigate-first`, `surgical-patch`, `safe-refactor`, `migration`
+- **ออกแบบและสร้าง UI (React + Vite + Tailwind + shadcn/ui)**: `ui-styling`, `design-system`, `ui-ux-pro-max`, `ui-unslop`, `design-taste-frontend`
+- **รีวิว / ตรวจคุณภาพ / Commit / เอกสาร / สไลด์**: `ponytail-review`, `ponytail-audit`, `caveman-review`, `verify-and-stop`, `caveman-commit`, `humanizer`, `slides`, `task-observer`, `hf-cli`
+
+---
+
+## 3. วิธีติดตั้งบนเครื่องใหม่ (New Machine Setup)
 
 ### ตัวเลือกที่ 1: ผ่านไฟล์ Batch (.bat)
 1. เปิดโฟลเดอร์ `tools/ai-skills/`
 2. ดับเบิลคลิกไฟล์ `install-skills-to-machine.bat`
-3. สคริปต์จะคัดลอกทักษะทั้ง 3 รายการ (`ponytail`, `diagram-design`, `draftly-portable`) เข้าสู่:
-   - `%USERPROFILE%\.gemini\config\skills\` (สำหรับ Antigravity / Gemini)
-   - `%USERPROFILE%\.agents\` (สำหรับ Agentic Tools ทั่วไป)
 
 ### ตัวเลือกที่ 2: ผ่าน PowerShell (.ps1)
-เปิด PowerShell ในโฟลเดอร์นี้แล้วรัน:
+เปิด PowerShell ในโฟลเดอร์รากแล้วรัน:
 ```powershell
-.\install-skills-to-machine.ps1
+powershell -ExecutionPolicy Bypass -File .\tools\ai-skills\install-skills-to-machine.ps1
 ```
+*(หมายเหตุ: ตรวจสอบให้แน่ใจว่าโฟลเดอร์ `.agents/rules/` มีทั้ง `ponytail.md` และ `auto-skills.md`)*
 
 ---
 
-## 3. วิธีนำไปใช้กับ AI อื่นๆ บนเครื่องใหม่ (Cross-AI Usage)
+## 4. วิธีนำไปใช้กับ AI อื่นๆ (Cross-AI & Role-Specific Prompts)
 
-### 3.1 Google Antigravity
-ทักษะจะถูกเรียกใช้โดยอัตโนมัติเมื่ออยู่ในโฟลเดอร์ `.agents/skills/` ของโปรเจกต์ หรือสามารถสั่งงานผ่าน Slash Command:
-```text
-/ponytail
-/diagram-design
-/draftly-portable
-```
-
-### 3.2 Claude Code / Codex CLI
-คัดลอกโฟลเดอร์ `skills/ponytail`, `skills/diagram-design` และ `skills/draftly-portable` ไปไว้ที่:
-```text
-~/.claude/skills/
-หรือ
-~/.codex/skills/
-```
-
-### 3.3 Cursor / Windsurf
-คัดลอกเนื้อหาจาก `rules/ponytail.md` ไปวางไว้ที่:
-```text
-.cursor/rules/ponytail.mdc
-หรือ
-.cursorrules
-```
-
-### 3.4 ChatGPT / Claude Web / GitHub Copilot Chat
-คัดลอกเนื้อหาจากไฟล์ [AI-PORTABLE-PROMPT.md](../../AI-PORTABLE-PROMPT.md) ไปวางที่ช่อง Custom Instructions หรือส่งเป็นข้อความแรกของการเริ่มสนทนา
+- **Google Antigravity**: โหลด `.agents/rules/auto-skills.md` และ `.agents/skills/*` อัตโนมัติ
+- **Dev 1 / Dev 2 Prompt**: คัดลอก Prompt เฉพาะบทบาทจาก [DEV-1-PLATFORM-SAAS.md](../../docs/team/DEV-1-PLATFORM-SAAS.md) หรือ [DEV-2-PROJECT-AI.md](../../docs/team/DEV-2-PROJECT-AI.md)
+- **Universal Session Prompt**: คัดลอกเนื้อหาจาก [AI-PORTABLE-PROMPT.md](../../AI-PORTABLE-PROMPT.md)

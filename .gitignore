@@ -60,8 +60,12 @@ compass-connections.json
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+*.tsbuildinfo
 tests/robot/results/
 master/database/backups/
+legacy/tests/robot/results/
+legacy/master/database/backups/
 
 # Local private documents (Never push)
 PROJECT-HANDOVER.md

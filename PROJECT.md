@@ -1,71 +1,91 @@
-# Project: Draftly Production Workflow & Stage Approval System
+# Project: AI-Powered Project Management System
 
 ## Architecture
-Draftly is a media production management system comprising three subsystems:
-1. **master/backend**: Express.js REST API, Mongoose ODM on MongoDB `content_management`, WebSocket service, and workflow state machine (`workflow.service.js`).
-2. **master/admin-web**: Next.js 16 (React 19) web dashboard for system administration, team oversight, content scheduling, and tasks master.
-3. **master/mobile-app**: React Native 0.87 (Android/iOS) mobile client for Studio Managers and Content Creators (Members).
 
-## Feature Inventory
-| # | Feature | Description | Milestone | Source |
-|---|---------|-------------|-----------|--------|
-| 1 | Dynamic Default Dates (Backend) | Replace static date strings in seeds, add dynamic schema defaults in Task & Content | M1 | Survey |
-| 2 | Position-Based Action Locking (Backend) | Validate member position against taskType in workflow service, rejecting invalid actions with 403 | M1 | Survey |
-| 3 | Sequential Workflow Stage Pipeline (Backend) | Enforce 1 -> 2 -> 3 -> 4 -> 5 stage ordering with predecessor gate checks | M1 | Survey |
-| 4 | Manager Stage Review & Step Progression (Backend) | Fix review approval to advance only current stage without mass-completing downstream tasks | M1 | Survey |
-| 5 | Deliverable Metadata & Reply Synchronization (Backend) | Expose submission URLs, notes, and replyNotes across task and content review endpoints | M1 | Survey |
-| 6 | Dynamic Default Dates (Admin Web) | Replace hardcoded dates ('2026-09-30', '2026-10-05') in contents & tasks pages with dynamic offsets | M2 | Survey |
-| 7 | Admin Web Build & Interface Conformance | Ensure Next.js admin-web builds cleanly with updated dynamic date state | M2 | Survey |
-| 8 | Dynamic Default Dates (Mobile) | Replace static dates ('2026-10-15', '2026-09-30') in ManagerDashboard forms and fallbacks | M3 | Survey |
-| 9 | Collapsible Production Dashboard (Mobile) | Zero-dependency collapsible/expandable sections using native LayoutAnimation | M3 | Survey |
-| 10 | Prioritized Top Review Queue (Mobile) | Render deliverables awaiting manager inspection at top of dashboard with URLs & reply notes | M3 | Survey |
-| 11 | Position-Based Action Locking (Mobile) | Disable/lock action buttons for tasks outside member's position (e.g. Script Writer vs Editing) | M3 | Survey |
-| 12 | Sequential Stage Locking & UI Progression (Mobile) | Disable actions for downstream tasks until predecessor stage is approved, displaying stage notices | M3 | Survey |
-| 13 | Role-Consistent Review State Sync (Mobile) | Synchronize submission status, URLs, revision notes, and replies between Manager and Member | M3 | Survey |
-| 14 | E2E Automated Verification Test Suite | Zero-dependency Node.js native test suite validating all workflow, position, date, and sync rules | M4 / E2E Track | Survey |
-| 15 | Traceability & Dual Logging | Document updates in docs/PROJECT-DEVELOPMENT-LOG.md and .html; preserve PROJECT-HANDOVER.md | M4 | Survey |
+A Jira-inspired **General-Purpose Project Management Web Application** with **SaaS Subscription** and **Machine Learning Research**, built by a 2-developer team using a **Modular Monolith** architecture:
 
-## Milestones
-| # | Name | Scope | Dependencies | Status |
-|---|------|-------|-------------|--------|
-| M1 | Backend Workflow & Dynamic Dates | master/backend: models, seed, workflow.service, controllers | none | DONE |
-| M2 | Admin Web Dynamic Dates | master/admin-web: contents/page, tasks/page | none | DONE |
-| M3 | Mobile Production Dashboard & Stage Locking | master/mobile-app: ManagerDashboard, MemberTaskList | M1 | DONE |
-| M4 | Final Milestone: E2E Verification & Delivery | E2E automated test execution, dual logging, git commit & push | M1, M2, M3 | DONE |
+1. **Web Frontend (`PMS-master/frontend/`)**: React + Vite + TypeScript + Tailwind CSS + shadcn/ui + React Router + TanStack Query/Table + dnd-kit + Recharts (Desktop Jira-inspired layout + Mobile Browser Responsive Design).
+2. **Backend API (`PMS-master/backend/`)**: Python + FastAPI + Pydantic + SQLAlchemy + Alembic + PostgreSQL, exposing `/api/v1/*` REST endpoints and encapsulating the `scikit-learn` ML module.
+3. **Future Mobile (`PMS-master/mobile/`)**: React Native + Expo + TypeScript (planned after Web App completion, sharing the exact same FastAPI REST API and PostgreSQL database).
+4. **Legacy Reference (`legacy/master/` & branch `archive/draftly-v1`)**: Previous Draftly v1 Content Production Management System (Express/MongoDB/Next.js/React Native) retained strictly as read-only historical reference.
 
-## Interface Contracts
-### Workflow Service ↔ Task Controller & Routes
-- `POSITION_TASK_MAP`:
-  - `'Script Writer'`: `['Scripting']`
-  - `'Content Creator'`: `['Filming', 'Scripting', 'Editing', 'Graphic Design', 'Sound Design', 'Other']`
-  - `'Video Editor'`: `['Editing', 'Filming', 'Sound Design']`
-  - `'Graphic Designer'`: `['Graphic Design']`
-  - `'Production Manager'`: `['Scripting', 'Filming', 'Editing', 'Graphic Design', 'Sound Design', 'Other']`
-  - `'Other'`: `['Scripting', 'Filming', 'Editing', 'Graphic Design', 'Sound Design', 'Other']`
-- `STAGE_ORDER`:
-  - `Scripting`: 1
-  - `Filming`: 2
-  - `Editing`: 3
-  - `Graphic Design`: 4
-  - `Sound Design`: 5
-  - `Other`: 5
-- Predecessor Stage Rule: For any task of stage $N > 1$, all predecessor tasks ($< N$) for the same `contentId` must have `status === 'DONE'`. Otherwise, transition is blocked.
-- Review Rule: Manager review approval transitions only the reviewed task to `DONE`, unlocking stage $N+1$.
+---
 
-### Backend ↔ Mobile App / Admin Web
-- Dates format: ISO YYYY-MM-DD generated dynamically via `new Date(Date.now() + offset).toISOString().split('T')[0]`.
-- Task Review Metadata: `submissionUrl`, `notes`, `revisionNotes`, `replyNotes` returned in task objects.
+## Feature Inventory (Prioritized for 2 Developers)
 
-## Code Layout
-- `master/backend/src/database/models/`: `Task.js`, `Content.js`
-- `master/backend/src/database/seed.js`
-- `master/backend/src/services/workflow.service.js`
-- `master/backend/src/modules/contents/contents.controller.js`
-- `master/backend/src/modules/tasks/tasks.controller.js`
-- `master/backend/tests/automated_verification.test.js`
-- `master/admin-web/src/app/contents/page.jsx`
-- `master/admin-web/src/app/tasks/page.jsx`
-- `master/mobile-app/src/features/dashboard/ManagerDashboard.jsx`
-- `master/mobile-app/src/features/tasks/MemberTaskList.jsx`
-- `docs/PROJECT-DEVELOPMENT-LOG.md`
-- `docs/PROJECT-DEVELOPMENT-LOG.html`
+| # | Feature | Group | Priority | Owner |
+|---|---|---|---|---|
+| 1 | Authentication, Profile & Session Security | Core PM | Must Have | Dev 1 |
+| 2 | Solo & Team Workspace Management | Core PM | Must Have | Dev 1 |
+| 3 | Members & Invitation (Link/Code + Statuses) | Core PM | Must Have | Dev 1 |
+| 4 | 6-Role RBAC & Backend Workspace Isolation | Core PM | Must Have | Dev 1 (Enforced by all) |
+| 5 | Project CRUD & Multi-View Shell (Overview/Board/List) | Core PM | Must Have | Dev 2 |
+| 6 | Task / Sub-task Management & Dependencies (`PROJ-001`) | Core PM | Must Have | Dev 2 |
+| 7 | Configurable Workflow & Kanban Board (Drag & Drop) | Core PM | Must Have | Dev 2 |
+| 8 | List View (Search, Filter, Sort) | Core PM | Must Have | Dev 2 |
+| 9 | Decoupled Task Review, Changes Requested & Approval | Core PM | Must Have | Dev 2 |
+| 10 | Work Updates, Comments & Activity Log | Core PM | Must Have | Dev 2 |
+| 11 | In-App Notification Service & Event Contract | Core PM | Must Have | Dev 2 (Events from Dev 1 & 2) |
+| 12 | Time Tracking (Estimated vs Lead Time vs Effort Time) | Core PM | Must Have | Dev 2 |
+| 13 | Descriptive Analytics & Overview Dashboard | Core PM | Must Have | Dev 2 |
+| 14 | Subscription Plans (Free/Plus/Team), 14-Day Trial, Seat Limits, Add-ons & Simulation | SaaS | Must Have | Dev 1 |
+| 15 | AI 1: Task Time Estimation (Regression + Baseline) | AI Research | Research Highlight | Dev 2 |
+| 16 | AI 2: Delay Risk Prediction (Classification + Anti-Leakage) | AI Research | Research Highlight | Dev 2 |
+| 17 | AI 3: Workflow Recommendation (Bottleneck Analysis) | AI Research | Research Highlight | Dev 2 |
+| 18 | Project/Workflow Templates, Milestones, Timeline/Calendar, File Upload | Core PM | Should Have | Dev 2 |
+| 19 | React Native + Expo Mobile App | Mobile | Future Phase | Dev 1 & Dev 2 |
+
+---
+
+## Development Phases & Milestones
+
+*Timeline assumes an October 2027 capstone submission (to be confirmed with institutional calendar).*
+
+| Phase | Period | Milestone | Scope | Dev 1 Focus | Dev 2 Focus | Status |
+|---|---|---|---|---|---|---|
+| **Phase 0** | Dec 2026 – Jan 2027 | **M1** | Research, UI Design, ERD, API Contract, Repo/Vite/FastAPI/PG Bootstrap | Auth/Workspace UI, Requirements, ERD, API Contract | Project/Task UI, FastAPI+PG+Swagger setup, ERD, API Contract | PLANNED |
+| **Phase 1** | Feb – Mar 2027 | **M2, M3** | Foundation & Base Modules | Auth, Workspace, Members, 6-Role RBAC | Project CRUD, API Integration | PLANNED |
+| **Phase 2** | Apr – May 2027 | **M4** | Core PM & Collaboration | Permission integration, Invitations, Notification Events | Task, Workflow, Kanban, Review/Approval, Time Tracking, Notification Service | PLANNED |
+| **Phase 3** | Jun 2027 | **M5, M6** | SaaS, Analytics & Dataset Capture | Subscription, 14-day Trial, Limits, Billing Simulation, Notification UI | Descriptive Analytics, AI Dataset Pipeline (300–500 target), Baseline Model | PLANNED |
+| **Phase 4** | Jul – Aug 2027 | **M7** | AI Intelligence & Web Integration | AI Visualization UI, Data Quality Support | Train/Evaluate ML Models, Prediction API, Anti-Leakage Verification | PLANNED |
+| **Phase 5** | Sep – Oct 2027 | **M8** | Testing, Evaluation & Final Delivery | UX Testing, Permission/Billing Tests, Demo | AI Evaluation Report, Integration Testing, Deployment, Demo | PLANNED |
+| **Future** | Post-Web | — | Mobile App | Auth/Subscription API reuse | React Native + Expo Mobile App | FUTURE |
+
+---
+
+## Core Interface Contracts
+
+1. **6-Role RBAC & Workspace Scope**:
+   - Roles: `Platform Admin`, `Workspace Owner`, `Workspace Admin`, `Project Manager`, `Member`, `Viewer`.
+   - `Project Manager` is strictly project-scoped and never auto-grants `Workspace Admin`.
+   - Every `/api/v1/*` request validates user identity, workspace membership, role permissions, and subscription entitlement on the backend.
+2. **Notification Event Contract (Dev 1 -> Dev 2)**:
+   - Dev 1 emits domain events (e.g., invitation created/accepted, trial expiring, subscription changed) via a shared service contract into Dev 2's `notification` module.
+3. **Decoupled Review & Approval**:
+   - Task approval records reviewer, decision (`APPROVED` / `CHANGES_REQUESTED`), timestamp, and comments, and does NOT automatically transition task status to `Done` unless configured in that project's workflow.
+4. **AI Time Metrics Separation**:
+   - `estimated_duration` (user estimate), `actual_lead_time` (calendar span from start to completion), and `effort_time` (logged active work hours) are stored as distinct fields.
+   - Prediction endpoints accept only features available at prediction timestamp (`T_predict`) to prevent Data Leakage.
+
+---
+
+## Target Code Layout (VS Code)
+
+```text
+PMS-master/                                                                      # GitHub repo: project-management-system
+  ├── frontend/src/features/
+  │   ├── auth/, workspace/, members/, permissions/, invitations/, subscription/   # Dev 1
+  │   └── projects/, tasks/, kanban/, workflow/, review/, tracking/, notifications/, ai/  # Dev 2
+  ├── backend/app/modules/
+  │   ├── auth/, workspace/, member/, permission/, invitation/, subscription/      # Dev 1
+  │   └── project/, task/, workflow/, review/, tracking/, notification/, ai/       # Dev 2
+  └── database/, mobile/
+docs/
+  ├── PROJECT-BLUEPRINT.md
+  ├── requirements.md, system-architecture.md, database-erd.md, api-contract.md
+  ├── ai-research-methodology.md, data-dictionary.md, testing-plan.md, roadmap.md
+  ├── team/ (DEV-1-PLATFORM-SAAS.md, DEV-2-PROJECT-AI.md, SHARED-CONTRACT-AND-HANDOFF.md)
+  ├── academic/ (01..12)
+  └── year-4-capstone/ (01..06)
+legacy/                                                                        # Legacy Draftly v1 (master/, tests/, requirements.txt) — also on branch archive/draftly-v1
+```

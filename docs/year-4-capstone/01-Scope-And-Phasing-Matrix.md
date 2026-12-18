@@ -1,32 +1,24 @@
-# 1. Project Scoping & Phasing Matrix (การแบ่งขอบเขตงานปัจจุบัน vs โปรเจกต์ปี 4)
+# 1. Project Scoping & Phasing Matrix (การแบ่งขอบเขตและเฟสงาน)
 
-## 📌 บทนำและหลักการแบ่ง Scope (The Engineering Rationale)
-การทำโปรเจกต์ขนาดใหญ่ส่งอาจารย์ในระดับมหาวิทยาลัยและต่อยอดสู่ **ปริญญานิพนธ์ระดับปี 4 (Senior Capstone Project)** ต้องมีการวางขอบเขตการทำงาน (Scoping & Phasing) ที่เป็นไปได้จริง (Feasible) และไม่พยายามทำทุกอย่างพร้อมกันจนระบบเละ
-
-> [!IMPORTANT]
-> **กฎเหล็กของ Senior Software Engineer**:
-> *"Core Workflow ต้องเสถียรและทำงานได้จริง 100% ก่อนที่จะเริ่มทำระบบอัจฉริยะ (Intelligence / AI / External APIs)"*  
-> หากสายการผลิตพื้นฐาน (Task $\rightarrow$ Review $\rightarrow$ Approval) ยังมีบั๊ก แล้วรีบไปต่อ API ภายนอกหรือทำ Machine Learning คณะกรรมการจะมองว่าระบบไม่มีรากฐานและสอบตกทันที
+> ปรับปรุงให้สอดคล้องกับ [PROJECT-BLUEPRINT.md](../PROJECT-BLUEPRINT.md) สำหรับ **AI-Powered Project Management System** (พัฒนาโดย Developer 2 คน; หมายเหตุ: ไฟล์นี้เคยใช้ในบริบท Draftly Content Production System ก่อนการเปลี่ยนทิศทางสู่ General-Purpose Project Management)
 
 ---
 
-## 📊 ตารางเปรียบเทียบขอบเขตงาน (Current Semester vs Year 4 Capstone)
+## 1. หลักการควบคุมขอบเขตสำหรับทีม 2 คน
 
-| โดเมนการทำงาน | 🎯 Scope ส่งอาจารย์ปัจจุบัน (Phase 1: Core System) | 🚀 Scope ต่อขยายปี 4 (Phase 2 & 3: Intelligence & Advanced) |
-| :--- | :--- | :--- |
-| **1. Authentication & RBAC** | • Login, JWT Token, Password Hash (bcrypt)<br>• RBAC 3 ระดับ: `ADMIN`, `MANAGER`, `MEMBER`<br>• ห้าม User เลือกระดับสิทธิ์เอง | • OAuth 2.0 (Google, TikTok Login)<br>• Two-Factor Authentication (2FA via SMS/TOTP)<br>• Team Invitation System ผ่าน Email Token |
-| **2. Content & Workflow** | • วงจรการผลิต: `PLANNING` $\rightarrow$ `PRODUCTION` $\rightarrow$ `REVIEW` $\leftrightarrows$ `REVISION` $\rightarrow$ `APPROVED` $\rightarrow$ `PUBLISHED`<br>• Finite State Machine Guard ป้องกันการข้ามขั้นตอน<br>• จัดเก็บ Metadata ในฐานข้อมูล | • Automated Content Scheduling (Cron Queue / BullMQ)<br>• Multi-Platform Auto Publishing ผ่าน Webhooks<br>• Custom Workflow Builder (ปรับ State ได้ตามขนาดสตูดิโอ) |
-| **3. File & Deliverables** | • จัดเก็บ Submission Link (Google Drive / Frame.io / YouTube Unlisted)<br>• Versioning ประวัติไฟล์งานส่งตรวจ (v1, v2, v3...)<br>• บันทึก Changelog การแก้ไขงาน | • Cloud Object Storage Integration (AWS S3 / Google Cloud Storage)<br>• Presigned URL สำหรับ Direct Upload ผ่าน Mobile App<br>• Video Transcoding & Automated Thumbnail Generation |
-| **4. Quality & Compliance** | • 5-Pillar Legal Checklist (เพลง, สต็อก, PDPA, เครื่องหมายการค้า, นโยบายชุมชน)<br>• **Legal Gatekeeper**: บล็อกไม่ให้ Approve/Publish หากไม่ผ่าน 5/5 ข้อ | • AI-Assisted Audio Fingerprinting ตรวจจับลิขสิทธิ์เพลง<br>• Computer Vision Face Blur ตรวจสอบบุคคลภายนอก (PDPA)<br>• OCR Trademark Detection สแกนโลโก้แบรนด์ในภาพ |
-| **5. Analytics & Intelligence** | • แบบจำลองข้อมูลสถิติ (Mock/Seed Metric Snapshots: Views, Likes, Comments, Engagement Rate) | • **YouTube Data API v3** เชื่อมต่อ OAuth และ Ingest สถิติจริง<br>• **TikTok Display API** เชื่อมต่อดึงสถิติจริง<br>• Audience Demographics & Retention Graph |
-| **6. Recommendation Engine** | • แสดงสถิติเบื้องต้น และตารางแนะนำหัวข้อแบบ Static/Rule-based | • Machine Learning Topic & Keyword Recommendation<br>• Optimal Posting Time Engine (วิเคราะห์เวลาที่ผู้ติดตามตอบรับสูงสุด)<br>• Trend Prediction Model (คำนวณ Trend Growth Score) |
-| **7. Database Architecture** | • NoSQL (MongoDB Mongoose) สำหรับ Prototype ที่ยืดหยุ่นสูง<br>• Crow's Foot Relational ERD & Data Dictionary ครบถ้วน | • Migration สู่ Relational Database เต็มรูปแบบ (PostgreSQL + Prisma ORM)<br>• Time-Series Partitioning สำหรับตารางสถิติ Metric |
-| **8. Testing & QA** | • Manual Workflow Verification บน Mobile & Web<br>• Positive / Negative State Machine Tests | • Automated Unit Tests & Integration Tests (Jest, Supertest)<br>• End-to-End Testing (Playwright / Detox) |
+1. **Core Before Intelligence**: ระบบแกนกลาง (Auth, Workspace, Project, Task, Workflow, Kanban, Review, Time Tracking) ต้องเสถียรและเริ่มเก็บข้อมูลจริงได้ก่อน จึงฝึกและประเมินโมเดล AI
+2. **Modular Monolith**: ใช้ FastAPI + PostgreSQL + scikit-learn ใน Backend เดียวกันเพื่อลดภาระการ Deploy และ Debug
+3. **Strict Out-of-Scope Enforcement**: ตัดงานนอกขอบเขตออกชัดเจน (Desktop App, Template Marketplace, Enterprise Integrations, Production Payment Gateway, General AI Chatbot, Self-hosted LLM Fine-tuning, Advanced Automation Builder, Automatic Task Assignment, Cross-workspace training without consent)
 
 ---
 
-## 🛑 สิ่งที่ไม่ควรทำในเทอมปัจจุบัน (Current Semester Anti-Patterns)
-1. **อย่าเพิ่งเขียนโค้ดต่อ API YouTube/TikTok จริง**: เพราะต้องใช้ OAuth App Verification, Client Secret, Quota Limit และ Token Refresh ที่ซับซ้อน จะทำให้เสียเวลาหลักของ Core System
-2. **อย่าเพิ่งทำ Machine Learning ในเทอมนี้**: ระบบแนะนำคอนเทนต์ในช่วงแรกให้ใช้ **Rule-based Heuristics** (เช่น คัดเลือกจากหัวข้อที่ Engagement Rate สูงสุดใน 30 วันที่ผ่านมา) ก็เพียงพอสำหรับการสาธิต
-3. **อย่าเพิ่งทำ Direct Video File Upload เข้าเซิร์ฟเวอร์ Express ตรงๆ**: การอัปโหลดไฟล์วิดีโอ 4K/1080p ขนาดหลายร้อย MB เข้า Node.js Server จะทำให้ Memory รั่วและเซิร์ฟเวอร์ล่ม ให้ใช้ระบบแนบ Submission Link (Drive/Cloud) ใน Phase 1 ไปก่อน
+## 2. ตารางขอบเขตงานตาม 3 กลุ่มหลักและเฟสการพัฒนา
 
+| โดเมนงาน | Must Have (Phase 1–3) | Research Highlight / Should Have (Phase 3–5) | Future / Out of Scope |
+| :--- | :--- | :--- | :--- |
+| **1. Platform, Workspace & RBAC (Dev 1)** | • Authentication & Profile<br>• Solo & Team Workspace (ใช้โมเดลชุดเดียวกัน)<br>• Invite Link / Invite Code (`Pending`/`Accepted`/`Expired`/`Revoked`)<br>• 6-Role RBAC & Backend Workspace Isolation | • Email Invitation (ทางเลือกถ้าพร้อม)<br>• Usability & Security/Isolation Testing | • Enterprise SSO / SAML<br>• Desktop Software Client |
+| **2. Project, Task & Workflow (Dev 2)** | • Project CRUD (`Overview`, `Board`, `List`)<br>• Task / Sub-task (`PROJ-001`) & Dependency<br>• Configurable Workflow & Kanban DnD<br>• List Search / Filter / Sort | • Project / Workflow Templates (`Should Have`)<br>• Milestones, Timeline & Calendar (`Should Have`) | • Marketplace สำหรับซื้อขาย Template<br>• Advanced Automation Builder |
+| **3. Review, Notification & Tracking (Dev 2)** | • Review & Approval (`Changes Requested` / `Approved` แยกจาก `Done`)<br>• Comments, Mentions & Activity Log<br>• In-App Notifications (Event Contract)<br>• Time Tracking (`Estimated`, `Lead Time`, `Effort Time`) | • File Attachment Upload (MVP ใช้ External Links ก่อน)<br>• Notification Preferences (Optional) | • Email / Push Notification เต็มรูปแบบ (Future) |
+| **4. SaaS & Subscription (Dev 1)** | • Plans: `Free`, `Plus`, `Team` (Monthly/Annual)<br>• 14-day Team Trial (ไม่เก็บเงิน/ลบข้อมูลอัตโนมัติ)<br>• Active Project & Seat Limit Guards (Backend)<br>• Additional Member Add-on & Payment Simulation | • Grace Period & Read-only / Archive policy เมื่อเกิน Free Limit<br>• Proration logic | • Production Payment Gateway รับเงินจริง |
+| **5. Analytics & AI Research (Dev 2)** | • Descriptive Analytics (ฐานก่อน AI)<br>• Dataset Pipeline (เป้าวางแผน 300–500 records)<br>• Baseline Regression & Classification | • AI 1: Task Time Estimation (Lead Time)<br>• AI 2: Delay Risk Prediction (Anti-Leakage)<br>• AI 3: Workflow Recommendation (Analytical)<br>• Experiment Evaluation & User Study | • General AI Chatbot<br>• LLM Fine-tuning<br>• Automatic Task Assignment<br>• Cross-workspace training without consent |
+| **6. Database & Mobile** | • PostgreSQL + SQLAlchemy + Alembic<br>• Responsive Web Design (Mobile Browser) | • Data Quality & Migration Governance | • React Native + Expo Mobile App (`mobile/` — หลัง Web เสถียร) |

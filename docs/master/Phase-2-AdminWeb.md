@@ -1,29 +1,27 @@
-# Phase 2: Admin Web Development
+# Phase 2: Core Project Management & Collaboration
 
-## เป้าหมาย (Goal)
-สร้างระบบจัดการหลังบ้าน (Back-office) สำหรับผู้ที่มี Role เป็น **ADMIN** เพื่อใช้ในการบริหารจัดการภาพรวมขององค์กร จัดการผู้ใช้ ข้อมูลกฎหมาย และตรวจสอบสถานะของระบบ 
+> แผนการดำเนินงาน Phase 2 (เม.ย. – พ.ค. 2027 ตามสมมติฐาน) ครอบคลุม **Milestone M4** ของ **AI-Powered Project Management System**  
+> อ้างอิง [roadmap.md](../roadmap.md) และ [PROJECT-BLUEPRINT.md](../PROJECT-BLUEPRINT.md) Section 2.1, 2.3, 11
 
-## เทคโนโลยีที่ใช้ (Tech Stack)
-- **React.js & Next.js**: สำหรับสร้าง Web Application ที่รวดเร็วและรองรับ SEO (ถ้าจำเป็น)
-- **TailwindCSS / Material UI**: (หรือ UI Framework อื่นๆ) สำหรับความสวยงาม
-- **Axios / Fetch**: สำหรับเรียกใช้งาน API จาก Phase 1
+---
 
-## สิ่งที่พัฒนาในเฟสนี้
-1. **ระบบบริหารจัดการพื้นฐาน (Master Data Management)**
-   - **Manage Users**: เพิ่ม ลด แก้ไข และกำหนด Role ให้กับผู้ใช้
-   - **Manage Teams**: สร้างทีมและดึงผู้ใช้เข้าไปอยู่ในทีม
-   - **Manage Task Types**: กำหนดประเภทของงาน (เช่น ถ่ายทำ, เขียนบท, กราฟิก)
+## 1. Deliverables แยกตามผู้พัฒนา
 
-2. **ระบบฐานข้อมูลกฎหมาย (Legal Information)**
-   - เพิ่ม/ลบ/แก้ไข ข้อกำหนดกฎหมาย, ลิขสิทธิ์เพลง, PDPA, และกฎของแพลตฟอร์ม
-   - ข้อมูลส่วนนี้จะถูกส่งไปให้ Mobile App ใช้ทำ Checklist ก่อน Publish Content
+### Developer 1 — Permissions & Invitations Integration
+- เชื่อม Workspace และ Permission Guard เข้ากับโมดูลของ Dev 2
+- ระบบ Invitation ด้วย Invite Link / Invite Code พร้อมสถานะ (`PENDING`, `ACCEPTED`, `EXPIRED`, `REVOKED`) และตรวจ Seat Limit ก่อนเปิดใช้งาน
+- ส่ง Notification Event (`INVITATION_CREATED`, `INVITATION_ACCEPTED`) เข้า `notification` Service ของ Dev 2 ตาม Contract
 
-3. **ระบบตรวจสอบและรายงาน (Monitoring & Reports)**
-   - **System Dashboard**: ดูภาพรวมว่ามีผู้ใช้กี่คน คอนเทนต์กำลังผลิตกี่ตัว
-   - **Activity Logs**: ตรวจสอบประวัติการใช้งานระบบว่าใครทำอะไร เมื่อไหร่ (Audit Trail)
+### Developer 2 — Tasks, Kanban, Workflow, Review & Time Tracking
+- Task & Sub-task (`PROJ-001`), Task Dependencies, Configurable Workflow และ `task_status_history`
+- Kanban Board (Drag & Drop ด้วย `dnd-kit`) และ List View (Search/Filter/Sort ด้วย `TanStack Table`)
+- Review & Approval (ส่งตรวจ, คอมเมนต์, `CHANGES_REQUESTED`, `APPROVED` โดยแยกจากสถานะ `Done`)
+- Comments / Work Updates, Activity Log และ Time Tracking (แยก `Estimated`, `Actual Lead Time`, `Effort Time`)
+- In-App Notification Service และ Shared Event Contract
 
-## ลักษณะการทำงาน (Workflow)
-1. Admin เข้าสู่ระบบผ่านหน้า Web Login
-2. ระบบจะตรวจสอบ JWT Token และเช็คว่า Role = ADMIN เท่านั้น
-3. Admin สามารถเข้าถึง Sidebar เมนูต่างๆ เพื่อตั้งค่าระบบให้พร้อมก่อนที่ Manager และ Member จะเริ่มใช้งานใน Mobile App
+---
 
+## 2. Verification Gate (Checkpoint 2)
+- Kanban Drag & Drop บันทึกสถานะลง PostgreSQL และคงอยู่หลัง Refresh
+- ส่ง Task ตรวจ -> ส่งกลับแก้ไข -> อนุมัติ -> เห็น Notification และ TimeLog ครบถ้วน
+- **เริ่มเก็บข้อมูลสำหรับ Dataset AI ทันทีเมื่อ Phase 2 ใช้งานได้**

@@ -1,34 +1,32 @@
-# Phase 1: Database & Backend Foundation
+# Phase 1: Foundation & Base Modules (Auth, Workspace, RBAC & Project Base)
 
-## เป้าหมาย (Goal)
-สร้างรากฐานของระบบทั้งหมด ได้แก่ ฐานข้อมูล (Database) และตัวจัดการข้อมูล (Backend API) เพื่อให้แอปพลิเคชันฝั่งหน้าบ้าน (Web และ Mobile) สามารถเรียกใช้งานข้อมูลได้อย่างปลอดภัยและมีประสิทธิภาพ
+> แผนการดำเนินงาน Phase 1 (ก.พ. – มี.ค. 2027 ตามสมมติฐาน) ครอบคลุม **Milestones M2–M3** ของ **AI-Powered Project Management System**  
+> อ้างอิง [roadmap.md](../roadmap.md) และคู่มือแยกทีม [DEV-1-PLATFORM-SAAS.md](../team/DEV-1-PLATFORM-SAAS.md) / [DEV-2-PROJECT-AI.md](../team/DEV-2-PROJECT-AI.md)
 
-## เทคโนโลยีที่ใช้ (Tech Stack)
-- **Node.js & Express.js**: สำหรับสร้าง REST API
-- **PostgreSQL**: ฐานข้อมูลหลัก (ผ่านไลบรารี `pg`)
-- **JWT & Bcrypt**: สำหรับระบบ Authentication และความปลอดภัย
-- **Feature-based Architecture**: โครงสร้างโฟลเดอร์แยกตามโมดูลเพื่อความง่ายในการดูแล
+---
 
-## สิ่งที่พัฒนาในเฟสนี้
-1. **ออกแบบและสร้าง Database Schema (`database/schema.sql`)**
-   - รองรับระบบผู้ใช้และทีม (`users`, `team`, `user_role`)
-   - รองรับกระบวนการทำคอนเทนต์ (`idea`, `content`, `task`, `workflow`)
-   - รองรับการเก็บข้อมูลประสิทธิภาพ (`content_metric`, `trend`, `recommendation`)
-   - รองรับการตรวจสอบกฎหมาย (`legal_article`, `content_legal_check`)
+## 1. Prerequisites from Phase 0 (M1)
+- โครงสร้าง `frontend/` (React + Vite + TS) และ `backend/` (FastAPI + SQLAlchemy + Alembic) รันได้
+- PostgreSQL พร้อมใช้งานผ่าน Docker Compose และมี Initial Migration
+- ตกลง `docs/database-erd.md` และ `docs/api-contract.md` ร่วมกันแล้ว
 
-2. **พัฒนาระบบ Authentication (`/api/auth`)**
-   - สร้างระบบสมัครสมาชิก (Register) พร้อมเข้ารหัสรหัสผ่าน (Hash)
-   - สร้างระบบเข้าสู่ระบบ (Login) และออก Token (JWT)
+---
 
-3. **พัฒนา Core APIs พื้นฐาน**
-   - **Users API**: จัดการข้อมูลผู้ใช้งาน
-   - **Teams API**: จัดการทีมและสมาชิกภายในทีม
-   - **Ideas API**: จัดการกระบวนการเสนอและรวบรวมไอเดียคอนเทนต์
-   - **Contents API**: ตัวหลักของระบบสำหรับสร้างและปรับสถานะ Content
-   - **Tasks API**: ระบบมอบหมายงานให้ Member (เช่น สคริปต์, ถ่ายทำ, ตัดต่อ)
+## 2. Deliverables แยกตามผู้พัฒนา
 
-## ระบบสิทธิ์การใช้งาน (RBAC)
-ใน Backend จะมี Middleware (`verifyRole`) คอยเช็คว่าใครมีสิทธิ์ทำอะไร เช่น:
-- สร้างทีมหรือมอบหมายงาน ต้องเป็น **ADMIN** หรือ **MANAGER**
-- การอัปเดตงานของตัวเอง **MEMBER** สามารถทำได้
+### Developer 1 — Platform & RBAC Foundation
+- ระบบ Authentication (`POST /api/v1/auth/register`, `login`, logout, profile)
+- Workspace Management รองรับทั้ง `SOLO` และ `TEAM` บน Schema เดียวกัน
+- Member Management (`GET /api/v1/workspaces/{id}/members`)
+- ระบบ 6-Role RBAC (`Platform Admin`, `Workspace Owner`, `Workspace Admin`, `Project Manager`, `Member`, `Viewer`) และ Backend Guard (`core/permissions.py`)
 
+### Developer 2 — Project Base & API Integration
+- ระบบ Project Management (`POST /api/v1/projects`, `GET /api/v1/projects`) พร้อม `project_key`, `visibility`, archive
+- เชื่อมต่อ Auth & Workspace Context จาก Dev 1
+- หน้า UI หลัก: Desktop Jira-inspired Shell (Top Nav + Left Sidebar + Project Overview)
+
+---
+
+## 3. Verification Gate (Checkpoint 1)
+- สมัครสมาชิก สร้าง Workspace (`SOLO` / `TEAM`) และสร้าง Project ได้
+- ทดสอบ **Workspace Isolation** และยืนยันว่า `Project Manager` ไม่ได้รับสิทธิ์ `Workspace Admin` โดยอัตโนมัติ

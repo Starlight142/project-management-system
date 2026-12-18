@@ -1,103 +1,42 @@
-# 2. Content Intelligence & External API Specification (Year 4 Blueprint)
+# 2. Descriptive Analytics & Time-Tracking Intelligence Specification
 
-เอกสารนี้ระบุการออกแบบสถาปัตยกรรมระบบ **Content Intelligence** สำหรับการเชื่อมต่อแพลตฟอร์มภายนอก (YouTube และ TikTok) เพื่อดึงข้อมูลสถิติผลตอบรับ (Metrics Ingestion) และนำมาประมวลผลสำหรับโครงงานปี 4
+> ปรับปรุงจากเอกสารเดิม (`Content Intelligence`) ให้สอดคล้องกับ **AI-Powered Project Management System** ตาม [PROJECT-BLUEPRINT.md](../PROJECT-BLUEPRINT.md) Section 2.1, 2.4 และ 10
 
 ---
 
-## 🌐 1. สถาปัตยกรรมการเชื่อมต่อ (External Ingestion Architecture)
+## 1. บทบาทของ Descriptive Analytics ในระบบ
 
-```mermaid
-flowchart TD
-    subgraph External["🌐 External Platforms"]
-        YT["YouTube Data API v3\n(Google Cloud Console)"]
-        TT["TikTok Display API\n(TikTok for Developers)"]
-    end
+ก่อนนำข้อมูลเข้าสู่โมเดล Machine Learning ระบบต้องมี **Descriptive Analytics** ที่ถูกต้องและตรวจสอบได้เป็นฐาน เพื่อให้ผู้ใช้เข้าใจสถานการณ์ปัจจุบันของ Workspace และโปรเจกต์ และใช้ตรวจสอบคุณภาพข้อมูล (Data Quality) ก่อนฝึกโมเดล
 
-    subgraph StudioBackend["⚙️ CMS Backend (Node.js/Express)"]
-        OAuthHandler["OAuth 2.0 Auth Service\n(Token Refresh Worker)"]
-        Queue["Ingestion Job Queue\n(Redis + BullMQ)"]
-        Worker["Metrics Extraction Worker\n(Runs every 6 hours)"]
-        MetricAggregator["Intelligence Aggregator\n(Calc: Engagement, Growth, Retention)"]
-    end
+---
 
-    subgraph DataStorage["🗄️ Database Layer"]
-        TokenStore[("Platform Tokens\n(Encrypted AES-256)")]
-        MetricTable[("Content Metrics\n(Time-series Snapshots)")]
-    end
+## 2. ข้อมูลและตัวชี้วัดหลัก (Core Metrics)
 
-    External -->|OAuth Callback| OAuthHandler
-    OAuthHandler -->|Store Tokens| TokenStore
-    
-    Queue --> Worker
-    TokenStore --> Worker
-    Worker -->|Fetch Video Analytics| YT
-    Worker -->|Fetch Video Analytics| TT
-    
-    YT --> Worker
-    TT --> Worker
-    
-    Worker --> MetricAggregator
-    MetricAggregator -->|Batch Insert| MetricTable
+### 2.1 การแยกเวลาทำงาน 3 มิติ (Time Metric Separation)
+ระบบแยกเก็บและรายงานเวลา 3 ค่าออกจากกันอย่างชัดเจน:
+
+1. **Estimated Duration (`estimated_duration_hours`)**: เวลาที่ผู้ใช้ประเมินไว้ก่อนหรือขณะวางแผนงาน
+2. **Actual Lead Time (`actual_lead_time_days`)**: ระยะเวลาปฏิทินตั้งแต่ Task เริ่มต้น (`started_at`) จนเสร็จสิ้น (`completed_at`)
+3. **Effort Time (`effort_time_hours`)**: ชั่วโมงลงมือทำงานจริงสะสมจากตาราง `time_logs`
+
+### 2.2 ตัวชี้วัดระดับโปรเจกต์และทีม
+- **Task Status Distribution**: จำนวนงานค้าง (`To Do`, `In Progress`, `In Review`, `Done`)
+- **Schedule Adherence / Delay Rate**: สัดส่วนงานที่เสร็จช้ากว่ากำหนด (`due_date`) หรือมีสถานะเลยกำหนด (Overdue)
+- **Stage Bottleneck Duration**: เวลาเฉลี่ยและค่ามัธยฐานที่ Task ค้างอยู่ในแต่ละ `workflow_statuses` คำนวณจาก `task_status_history`
+- **Assignee Active Workload**: จำนวนงานที่กำลังดำเนินการของผู้รับผิดชอบ ณ ช่วงเวลานั้น
+- **Estimation Variance**: ส่วนต่างระหว่างเวลาประเมิน (`Estimated`) กับเวลาจริง (`Lead Time` / `Effort Time`)
+
+---
+
+## 3. สถาปัตยกรรม Data Aggregation
+
+```text
+PostgreSQL (tasks, task_status_history, time_logs, task_reviews)
+  -> FastAPI Analytics Service (Workspace-Scoped SQL Aggregations)
+  -> JSON Summary Endpoints (/api/v1/projects/{id}/reports & dashboard)
+  -> Recharts Visualization on Web Frontend
 ```
 
----
-
-## 🔑 2. ข้อกำหนดการยืนยันตัวตน (OAuth 2.0 & Token Lifecycle)
-
-### YouTube (Google API)
-- **Scope**: `https://www.googleapis.com/auth/youtube.readonly`, `https://www.googleapis.com/auth/yt-analytics.readonly`
-- **Token Flow**:
-  1. Manager กดปุ่ม "เชื่อมต่อช่อง YouTube"
-  2. ระบบ Redirect ไปยังหน้า Google Consent Screen
-  3. Google ส่งคืน Authorization Code $\rightarrow$ Backend แลกเป็น `access_token` (อายุ 1 ชั่วโมง) และ `refresh_token` (ถาวร)
-  4. จัดเก็บ `refresh_token` โดยเข้ารหัสผ่าน **AES-256-GCM**
-
-### TikTok (TikTok for Developers)
-- **Scope**: `user.info.basic`, `video.list`, `video.insights`
-- **Token Flow**:
-  1. Authorize ผ่าน TikTok Login Kit
-  2. แลกรับ `access_token` (อายุ 24 ชั่วโมง) และ `refresh_token` (อายุ 365 วัน)
-
----
-
-## ⏱️ 3. การดึงข้อมูลอัตโนมัติ (Automated Ingestion Worker)
-
-ระบบจะใช้ Background Worker (BullMQ หรือ Cron Scheduler) ทำงานทุกๆ 6 ชั่วโมง:
-```javascript
-// ตัวอย่างตรรกะ Ingestion Worker สำหรับปี 4
-async function ingestPlatformMetrics(contentId, platformVideoId, platform) {
-  const token = await getDecryptedToken(platform);
-  let rawStats;
-
-  if (platform === 'YouTube') {
-    rawStats = await youtubeApi.videos.list({
-      part: ['statistics', 'contentDetails'],
-      id: [platformVideoId],
-      headers: { Authorization: `Bearer ${token}` }
-    });
-  } else if (platform === 'TikTok') {
-    rawStats = await tiktokApi.getVideoInsights(platformVideoId, token);
-  }
-
-  // คำนวณสูตร Engagement Rate ตามมาตรฐานวิชาการ
-  // Engagement = (Likes + Comments + Shares) / Views * 100
-  const views = Number(rawStats.views) || 0;
-  const interactions = (Number(rawStats.likes) || 0) + 
-                       (Number(rawStats.comments) || 0) + 
-                       (Number(rawStats.shares) || 0);
-  const engagementRate = views > 0 ? (interactions / views) * 100 : 0;
-
-  // บันทึก Snapshot ลงในตาราง content_metrics
-  await saveMetricSnapshot({
-    contentId,
-    platform,
-    views,
-    likes: rawStats.likes,
-    comments: rawStats.comments,
-    shares: rawStats.shares,
-    engagementRate: Number(engagementRate.toFixed(2)),
-    collectedAt: new Date(),
-  });
-}
-```
-
+- ทุก Query ต้องกรองด้วย `workspace_id` และตรวจสอบสิทธิ์การเข้าถึง Project/Workspace ที่ Backend
+- เก็บ Timestamp ใน PostgreSQL เป็น UTC (`TIMESTAMPTZ`) และแปลงเป็น Time Zone ของผู้ใช้ตอนแสดงผล
+- ข้อมูลชุดนี้ถูกใช้ร่วมกับ `dataset_records` ใน Phase 3–4 เพื่อเตรียมข้อมูลเข้าสู่ AI 1 (Time Estimation) และ AI 2 (Delay Risk Prediction)

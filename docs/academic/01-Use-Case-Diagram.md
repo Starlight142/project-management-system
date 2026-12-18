@@ -1,137 +1,89 @@
-# 1. Use Case Diagram — Content Production Management System (CMS)
+# 1. Use Case Diagram — AI-Powered Project Management System
 
-## ภาพรวมของระบบ (System Overview)
-เอกสารนี้กำหนดขอบเขตของระบบ (System Boundary) และความสัมพันธ์ระหว่างผู้ใช้ (Actors) กับฟังก์ชันการทำงานหลัก (Use Cases) ของระบบ **Content Production Management System (Draftly)** เพื่อใช้สำหรับการวิเคราะห์และออกแบบระบบเชิงวัตถุ (OOAD) ในโครงงานระดับชั้นปีที่ 4 (Senior Capstone Project)
-
-ระบบได้รับการปรับโครงสร้างให้กระชับ สมจริงตามการทำงานจริงในสายการผลิตสื่อ (Production Pipeline) โดยตัดความซ้ำซ้อนของ Use Case ย่อยออก และจัดกลุ่มหน้าที่ตามบทบาทผู้ใช้ 3 กลุ่มหลักอย่างชัดเจน
+> เอกสารกำหนดขอบเขตระบบ (System Boundary), บทบาทผู้ใช้ 6 ระดับ และ Use Cases หลักของ **AI-Powered Project Management System** ตาม [PROJECT-BLUEPRINT.md](../PROJECT-BLUEPRINT.md)  
+> *หมายเหตุ: แผนภาพไบนารีเดิมใน `docs/academic/diagrams/use-case-diagram.*` เป็นเวอร์ชัน Draftly v1 (Legacy) รอการวาดอัปเดตในรอบถัดไป ด้านล่างนี้เป็นแผนภาพ Mermaid ฉบับปัจจุบัน*
 
 ---
 
-## แผนภาพ Use Case Diagram (Academic Monochrome)
-
-![Use Case Diagram](./diagrams/use-case-diagram.png)
-
-> **ไฟล์ต้นฉบับสำหรับการแก้ไข:** [use-case-diagram.drawio](./diagrams/use-case-diagram.drawio)  
-> รูปแบบการวาดเป็นไปตามมาตรฐาน UML 2.5 สไตล์ Academic Monochrome (ขาว-ดำ ไม่ใช้เอฟเฟกต์หรือสีสันตกแต่งเกินจำเป็น)
-
----
-
-## นิยามผู้ใช้ระบบ (3 Primary Actors)
-
-ระบบกำหนดบทบาทผู้ใช้งานออกเป็น **3 บทบาทหลัก** โดยไม่มีบทบาทนามธรรม (Generic User) แอบแฝง:
-
-1. **Member (สมาชิกฝ่ายผลิต)**
-   - ทีมงานผู้ปฏิบัติการผลิตสื่อ เช่น Creator, Video Editor, Graphic Designer, Scriptwriter
-   - เข้าใช้งานผ่าน **Mobile Application**
-   - เข้าร่วมทีมด้วยรหัสทีม (Team Code)
-   - บริหารจัดการงานย่อยที่ได้รับมอบหมาย อัปเดตสถานะ และส่งมอบไฟล์ชิ้นงาน/ลิงก์ส่งงาน
-   - เสนอแนวคิดคอนเทนต์ใหม่ (Pitch Ideas) และมีส่วนร่วมในการแสดงความคิดเห็น
-   - ติดตามกิจกรรมความเคลื่อนไหวและความคืบหน้าของทีมแบบเรียลไทม์
-
-2. **Manager (หัวหน้าทีมผู้ผลิต)**
-   - ผู้ควบคุมกระบวนการผลิตสื่อและบริหารจัดการทีม (Team Leader / Producer / Editorial Head)
-   - เข้าใช้งานผ่าน **Mobile Application**
-   - **ความสัมพันธ์เชิงสืบทอด (Actor Generalization):** Manager สืบทอดคุณสมบัติและสิทธิ์พื้นฐานทั้งหมดของ `Member` (`Manager` $\longrightarrow^{\triangleright}$ `Member`) ทำให้สามารถเข้าสู่ระบบ ร่วมเสนอไอเดีย และติดตามความคืบหน้าของทีมได้โดยอัตโนมัติ
-   - **บทบาทเฉพาะของ Manager:**
-     - บริหารจัดการโครงสร้างทีม สมาชิก และกำหนดตำแหน่งงานในทีม
-     - วางแผนกระบวนการผลิต สร้างชิ้นงานคอนเทนต์ (Content) และมอบหมายงานย่อย (Task Assignment)
-     - ตรวจทานคุณภาพงาน สั่งแก้ไข (Request Revision) พร้อมระบุข้อเสนอแนะ และอนุมัติชิ้นงาน (1-Tap Direct Approval)
-     - เผยแพร่ผลงานสู่ช่องทางสาธารณะ (Publish Content)
-
-3. **Admin (ผู้ดูแลระบบ)**
-   - ผู้บริหารจัดการระบบและกำกับดูแลความปลอดภัยระดับองค์กร (System Administrator)
-   - เข้าใช้งานผ่าน **Admin Web Application (Next.js)**
-   - บริหารจัดการบัญชีผู้ใช้ทั้งหมด จัดการทีม และกำหนดสิทธิ์การเข้าถึงระบบ (Role-Based Access Control - RBAC)
-   - กำกับดูแลภาพรวมของคอนเทนต์และภารกิจทั้งหมดในระบบ (Global CMS Supervision)
-   - ตรวจสอบสถานะระบบ การทำงานของ Server และตรวจสอบประวัติการดำเนินงานผ่าน Audit Logs
-
----
-
-## รายละเอียด Use Cases ทั้ง 12 รายการ (Use Case Specifications)
-
-| รหัส | ชื่อ Use Case (ไทย / อังกฤษ) | Actor ที่เกี่ยวข้อง | วัตถุประสงค์และขอบเขตการทำงาน |
-| :--- | :--- | :--- | :--- |
-| **UC-01** | **เข้าสู่ระบบและจัดการบัญชีผู้ใช้**<br>*(Authentication & Profile Management)* | Member, Manager (สืบทอด), Admin | ยืนยันตัวตนเข้าสู่ระบบด้วย Email/Password จัดการข้อมูลส่วนตัว และความปลอดภัยของบัญชี |
-| **UC-02** | **เข้าร่วมทีมด้วยรหัสทีม**<br>*(Join Team by Code)* | Member, Manager (สืบทอด) | การเข้าร่วมพื้นที่ทำงานของทีมผลิตผ่าน Team Code (เช่น `TEAM-A`) เพื่อเข้าถึงภารกิจและทรัพยากรของทีม |
-| **UC-03** | **จัดการและส่งมอบงานย่อย**<br>*(Tasks & Deliverables Management)* | Member, Manager (สืบทอด) | สมาชิกดูงานที่ตนได้รับมอบหมาย ปรับสถานะงาน (`TODO` $\rightarrow$ `IN_PROGRESS` $\rightarrow$ `REVIEW`) แนบลิงก์ส่งมอบผลงาน (Google Drive, Frame.io) และตอบกลับคำสั่งแก้ไข |
-| **UC-04** | **เสนอและแลกเปลี่ยนแนวคิดคอนเทนต์**<br>*(Ideas & Brainstorming)* | Member, Manager (สืบทอด) | ระดมความคิด เสนอหัวข้อคอนเทนต์ใหม่เข้าสู่คลังไอเดีย และร่วมลงคะแนน/แสดงความคิดเห็นในทีม |
-| **UC-05** | **ติดตามความคืบหน้าและกิจกรรมทีมแบบเรียลไทม์**<br>*(Track Progress & Real-time Activities)* | Member, Manager (สืบทอด) | ตรวจสอบสถานะความคืบหน้าของโปรเจกต์ และรับการแจ้งเตือนกิจกรรมความเคลื่อนไหวภายในทีมแบบเรียลไทม์ |
-| **UC-06** | **บริหารจัดการทีมและกำหนดตำแหน่งงาน**<br>*(Team & Positions Management)* | Manager | หัวหน้าทีมสร้างทีม กำหนดบทบาทหน้าที่ (Positions) ให้แก่สมาชิก และดูแลความเรียบร้อยของทีม |
-| **UC-07** | **สร้างชิ้นงานและมอบหมายงานผลิต**<br>*(Content Creation & Task Assignment)* | Manager | เปิดสายการผลิตชิ้นงานคอนเทนต์ กำหนดประเภทงาน แตกงานย่อย (Sub-tasks) และมอบหมายงานให้สมาชิกผู้รับผิดชอบ |
-| **UC-08** | **ตรวจรับ สั่งแก้ไข และอนุมัติชิ้นงาน**<br>*(Review, Revision & Approval)* | Manager | ตรวจสอบไฟล์ผลงานที่สมาชิกส่งมอบ ระบุข้อความสั่งแก้ไข หรือดำเนินการอนุมัติชิ้นงานเพื่อพร้อมเผยแพร่ |
-| **UC-09** | **เผยแพร่ผลงานสู่สาธารณะ**<br>*(Publish Content)* | Manager | ดำเนินการเปลี่ยนสถานะชิ้นงานเป็นเผยแพร่แล้ว (`PUBLISHED`) พร้อมบันทึกช่องทางและลิงก์ผลงานจริง |
-| **UC-10** | **บริหารจัดการผู้ใช้งาน ทีมงาน และสิทธิ์ระบบ**<br>*(RBAC & User Administration)* | Admin | จัดการเพิ่ม/ระงับบัญชีผู้ใช้งาน จัดโครงสร้างทีม และควบคุมระดับสิทธิ์ของระบบผ่าน Web Dashboard |
-| **UC-11** | **กำกับดูแลชิ้นงานและภารกิจทั้งหมดในระบบ**<br>*(Global CMS Supervision)* | Admin | ติดตามและตรวจสอบรายการคอนเทนต์และงานผลิตทั้งหมดในระบบในมุมมองผู้ดูแลส่วนกลาง |
-| **UC-12** | **ตรวจสอบสถานะระบบและประวัติการดำเนินงาน**<br>*(System Status & Audit Logs)* | Admin | ตรวจสอบบันทึกความปลอดภัย ประวัติการทำธุรกรรมสำคัญในระบบ และสถานะความพร้อมของบริการ |
-
----
-
-## โครงสร้างความสัมพันธ์ (Relationships Analysis)
-
-1. **Actor Generalization (การสืบทอดบทบาทของผู้ใช้)**:
-   - `Manager` สืบทอดมาจาก `Member` (`Manager` $\longrightarrow^{\triangleright}$ `Member`): ในเชิงสถาปัตยกรรม หัวหน้าทีมเป็นสมาชิกในทีมที่มีหน้าที่การผลิตพื้นฐานเช่นเดียวกัน จึงสืบทอด Use Case UC-01 ถึง UC-05 โดยไม่จำเป็นต้องลากเส้นเชื่อมซ้ำซ้อนข้ามกัน ซึ่งเป็นแนวทางปฏิบัติที่ดีตามมาตรฐาน UML ป้องกันปัญหาเส้นเชื่อมโยงสับสน (Spaghetti Lines)
-
-2. **การรวมฟังก์ชันที่ทำงานเหมือนกันเข้าด้วยกัน (Consolidation)**:
-   - รวมการติดตามงานย่อยและการรับแจ้งเตือนความเคลื่อนไหวเป็น Use Case เดียวคือ **UC-05: ติดตามความคืบหน้าและกิจกรรมทีมแบบเรียลไทม์**
-   - รวมการอัปเดตสถานะงานและการส่งไฟล์ชิ้นงานเป็น **UC-03: จัดการและส่งมอบงานย่อย**
-   - รวมกระบวนการตรวจรับ สั่งแก้ไข และอนุมัติผลงานเข้าเป็นกระบวนการต่อเนื่องใน **UC-08: ตรวจรับ สั่งแก้ไข และอนุมัติชิ้นงาน**
-
----
-
-## แผนภาพ Mermaid (Structure Synchronization)
+## 1. แผนภาพขอบเขตระบบและ Use Cases (Mermaid)
 
 ```mermaid
 flowchart LR
-    classDef actorStyle fill:#ffffff,stroke:#000000,stroke-width:1.5px;
-    classDef ucStyle fill:#ffffff,stroke:#000000,stroke-width:1.2px;
-    classDef boundaryStyle fill:none,stroke:#000000,stroke-width:2px;
+    PA["Platform Admin"]
+    WO["Workspace Owner"]
+    WA["Workspace Admin"]
+    PM["Project Manager"]
+    MB["Member"]
+    VW["Viewer"]
 
-    subgraph Boundary ["ระบบบริหารกระบวนการผลิตสื่อ (Content Production Management System)"]
-        %% Common
-        UC01(["UC-01: เข้าสู่ระบบและจัดการบัญชีผู้ใช้"]):::ucStyle
-
-        %% Member Functions
-        UC02(["UC-02: เข้าร่วมทีมด้วยรหัสทีม (Join Team)"]):::ucStyle
-        UC03(["UC-03: จัดการและส่งมอบงานย่อย (Tasks & Deliverables)"]):::ucStyle
-        UC04(["UC-04: เสนอและแลกเปลี่ยนแนวคิดคอนเทนต์ (Ideas)"]):::ucStyle
-        UC05(["UC-05: ติดตามความคืบหน้าและกิจกรรมทีมแบบเรียลไทม์"]):::ucStyle
-
-        %% Manager Functions
-        UC06(["UC-06: บริหารจัดการทีมและกำหนดตำแหน่งงาน (Team & Positions)"]):::ucStyle
-        UC07(["UC-07: สร้างชิ้นงานและมอบหมายงานผลิต (Content & Tasks)"]):::ucStyle
-        UC08(["UC-08: ตรวจรับ สั่งแก้ไข และอนุมัติชิ้นงาน (Review & Approval)"]):::ucStyle
-        UC09(["UC-09: เผยแพร่ผลงานสู่สาธารณะ (Publish Content)"]):::ucStyle
-
-        %% Admin Functions
-        UC10(["UC-10: บริหารจัดการผู้ใช้งาน ทีมงาน และสิทธิ์ระบบ (RBAC)"]):::ucStyle
-        UC11(["UC-11: กำกับดูแลชิ้นงานและภารกิจทั้งหมดในระบบ (Global CMS)"]):::ucStyle
-        UC12(["UC-12: ตรวจสอบสถานะระบบและประวัติการดำเนินงาน (Audit Logs)"]):::ucStyle
+    subgraph System["AI-Powered Project Management System"]
+        UC01["UC-01: Authentication & Profile"]
+        UC02["UC-02: Manage Solo/Team Workspace"]
+        UC03["UC-03: Invite & Manage Members"]
+        UC04["UC-04: Manage Subscription, Trial & Seats"]
+        UC05["UC-05: Platform Administration"]
+        UC06["UC-06: Manage Projects & Workflows"]
+        UC07["UC-07: Manage Tasks, Subtasks & Dependencies"]
+        UC08["UC-08: Kanban Drag-Drop & List View"]
+        UC09["UC-09: Review, Changes Requested & Approval"]
+        UC10["UC-10: Log Time & View Notifications"]
+        UC11["UC-11: Descriptive Analytics & Reports"]
+        UC12["UC-12: AI Time Estimation, Delay Risk & Recommendations"]
     end
 
-    %% Actors
-    Member(("Member\n(สมาชิกฝ่ายผลิต)")):::actorStyle
-    Manager(("Manager\n(หัวหน้าทีม)")):::actorStyle
-    Admin(("Admin\n(ผู้ดูแลระบบ)")):::actorStyle
-
-    %% Generalization: Manager extends Member
-    Manager -.->|extends| Member
-
-    %% Associations Member
-    Member --- UC01
-    Member --- UC02
-    Member --- UC03
-    Member --- UC04
-    Member --- UC05
-
-    %% Associations Manager (Exclusive)
-    Manager --- UC06
-    Manager --- UC07
-    Manager --- UC08
-    Manager --- UC09
-
-    %% Associations Admin
-    Admin --- UC01
-    Admin --- UC10
-    Admin --- UC11
-    Admin --- UC12
+    PA --> UC01
+    PA --> UC05
+    WO --> UC02
+    WO --> UC03
+    WO --> UC04
+    WA --> UC02
+    WA --> UC03
+    WA --> UC06
+    PM --> UC06
+    PM --> UC07
+    PM --> UC08
+    PM --> UC09
+    PM --> UC11
+    PM --> UC12
+    MB --> UC01
+    MB --> UC07
+    MB --> UC08
+    MB --> UC09
+    MB --> UC10
+    MB --> UC12
+    VW --> UC01
+    VW --> UC08
+    VW --> UC11
 ```
+
+---
+
+## 2. นิยามบทบาทผู้ใช้ (6 Roles across Platform, Workspace & Project)
+
+| Role | Scope | หน้าที่และขอบเขตสิทธิ์ |
+| :--- | :--- | :--- |
+| **Platform Admin** | Platform | ดูแลบัญชีผู้ใช้ Workspace แพ็กเกจ และข้อมูลระบบ (แยกจาก Workspace Admin) |
+| **Workspace Owner** | Workspace | เป็นเจ้าของ Workspace (`SOLO` / `TEAM`), จัดการ Subscription/Trial/Seats และกำหนด Admin |
+| **Workspace Admin** | Workspace | จัดการสมาชิก คำเชิญ การตั้งค่า และสิทธิ์ภายใน Workspace ตามที่ Owner อนุญาต |
+| **Project Manager** | Project | จัดการโปรเจกต์ Workflow มอบหมาย Task และตรวจสอบงาน (ไม่ให้สิทธิ์ Workspace Admin อัตโนมัติ) |
+| **Member** | Workspace / Project | ปฏิบัติงานตาม Task, เปลี่ยนสถานะบน Board/List, บันทึกเวลา, แสดงความเห็น, ส่งงานตรวจสอบ |
+| **Viewer** | Workspace / Project | ดูข้อมูลที่ได้รับอนุญาตแบบอ่านอย่างเดียว (ห้ามแก้ไขข้อมูล) |
+
+---
+
+## 3. สรุปกลุ่ม Use Cases หลัก (12 Use Cases)
+
+| รหัส | Use Case | Actors หลัก | Owner |
+| :--- | :--- | :--- | :---: |
+| **UC-01** | Authentication & Profile Management | All Roles | Dev 1 |
+| **UC-02** | Manage Solo & Team Workspaces | Workspace Owner, Workspace Admin | Dev 1 |
+| **UC-03** | Invite & Manage Workspace Members (Link/Code + Statuses) | Workspace Owner, Workspace Admin, Member | Dev 1 |
+| **UC-04** | Manage Subscription, 14-Day Trial, Add-on Seats & Billing Simulation | Workspace Owner | Dev 1 |
+| **UC-05** | Platform Governance (Users, Workspaces, Plans) | Platform Admin | Dev 1 |
+| **UC-06** | Manage Projects & Configurable Workflows | Workspace Admin, Project Manager | Dev 2 |
+| **UC-07** | Manage Tasks, Sub-tasks (`PROJ-001`) & Dependencies | Project Manager, Member | Dev 2 |
+| **UC-08** | Operate Kanban Board (Drag & Drop) & List View | Project Manager, Member, Viewer (Read-only) | Dev 2 |
+| **UC-09** | Submit Review, Changes Requested & Approval | Project Manager, Member | Dev 2 |
+| **UC-10** | Track Time (`Effort Time`), Comments, Activity Log & In-App Notifications | Project Manager, Member | Dev 2 |
+| **UC-11** | View Dashboard & Descriptive Analytics | Workspace Owner/Admin, Project Manager, Member, Viewer | Dev 2 |
+| **UC-12** | Request AI Time Estimation, Delay Risk & Workflow Recommendations | Workspace Owner/Admin, Project Manager, Member | Dev 2 |

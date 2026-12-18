@@ -1,62 +1,34 @@
-# 4. Automated Legal & AI Compliance Specification (Year 4 Blueprint)
+# 4. Delay Risk Prediction & Data Leakage Governance (AI 2)
 
-เอกสารนี้ระบุการต่อยอดระบบ **Legal & Compliance Gatekeeper** จากระบบตรวจสอบด้วยตนเอง (Manual 5-Pillar Checklist ในปัจจุบัน) สู่ระบบ **AI-Assisted Automated Audit** สำหรับโครงงานปี 4
-
----
-
-## ⚖️ 1. สถาปัตยกรรมระบบตรวจข้อกำหนดกฎหมายอัตโนมัติ (Automated Compliance Architecture)
-
-```mermaid
-flowchart TD
-    VideoInput["🎬 ไฟล์วิดีโอต้นฉบับ (MP4 / MOV)"]
-    
-    subgraph Pipeline["🔍 Automated Inspection Pipeline (Python/Node Service)"]
-        AudioTrack["แยกแทร็กเสียง (Audio Demux)"]
-        Frames["สกัดเฟรมภาพ (Frame Extraction 1 fps)"]
-        Transcript["ถอดเสียงเป็นข้อความ (Speech-to-Text via Whisper)"]
-        
-        AudioTrack --> MusicCheck["🎵 Audio Fingerprinting\n(ตรวจลิขสิทธิ์เพลงกับคลัง Artlist/Epidemic)"]
-        Frames --> FaceDetect["👤 Face & License Plate Detection\n(PDPA Consent & Anonymization)"]
-        Frames --> LogoDetect["🏷️ Trademark & Brand Logo OCR\n(ตรวจสปอนเซอร์และโลโก้ละเมิด)"]
-        Transcript --> ContentSafety["🛡️ NLP Policy Filter\n(ตรวจ Hate Speech & กฎชุมชนแพลตฟอร์ม)"]
-    end
-    
-    subgraph Gatekeeper["⚖️ Compliance Decision Engine"]
-        ReportGen["Audit Score Aggregator (0 - 100%)"]
-        Verdict{"ผ่านเกณฑ์ความปลอดภัยหรือไม่?"}
-    end
-    
-    VideoInput --> AudioTrack
-    VideoInput --> Frames
-    VideoInput --> Transcript
-    
-    MusicCheck --> ReportGen
-    FaceDetect --> ReportGen
-    LogoDetect --> ReportGen
-    ContentSafety --> ReportGen
-    
-    ReportGen --> Verdict
-    Verdict -->|Score >= 95%| Pass["✅ ปลดล็อกสถานะ APPROVED"]
-    Verdict -->|Score < 95%| Flag["⚠️ แจ้งเตือน Manager พร้อมแนบ Timestamp จุดเสี่ยง"]
-```
+> ปรับปรุงจากเอกสารเดิม (`Automated Legal AI Audit` ซึ่งโมดูล Legal ถูกลบถาวรแล้ว) ให้เป็น **AI 2: Delay Risk Prediction** และกรอบกำกับดูแลข้อมูล ML ตาม [PROJECT-BLUEPRINT.md](../PROJECT-BLUEPRINT.md) Section 2.4 และ 10
 
 ---
 
-## 🛠️ 2. เทคโนโลยีที่ใช้ในการตรวจสอบแต่ละเสาหลัก (Tech Stack by Pillar)
+## 1. วัตถุประสงค์ของ AI 2
 
-### เสาหลักที่ 1: ตรวจจับลิขสิทธิ์เพลง (Music Copyright)
-- **เทคโนโลยี**: Audio Fingerprinting (Chromaprint / AcoustID หรือ ACRCloud SDK)
-- **การทำงาน**: สกัด Spectral Peak ของเพลงประกอบในคลิป แล้วนำไปเทียบกับฐานข้อมูลเพลงเชิงพาณิชย์ที่สตูดิโอซื้อสิทธิ์ไว้ หากพบเพลงที่มีลิขสิทธิ์และไม่มี License Key จะแจ้งเตือนทันที
+**AI 2: Delay Risk Prediction** ใช้เทคนิค Classification ในการจำแนกความเสี่ยงที่ Task จะล่าช้า (Delay Risk Level / Probability) พร้อมแสดงปัจจัยประกอบที่เกี่ยวข้อง เพื่อช่วยให้ผู้รับผิดชอบและ Project Manager วางแผนรับมือก่อนถึงกำหนดส่ง
 
-### เสาหลักที่ 2: คุ้มครองข้อมูลส่วนบุคคลและใบหน้า (PDPA Compliance)
-- **เทคโนโลยี**: Computer Vision (MediaPipe Face Detection / OpenCV)
-- **การทำงาน**: สแกนใบหน้าบุคคลในคลิป ตรวจสอบว่ามีใบหน้าที่ไม่อยู่ในฐานข้อมูลทีมงาน (Talent Release Form) หรือไม่ พร้อมระบบ Auto-Blur อัตโนมัติ
+---
 
-### เสาหลักที่ 3: ตรวจสอบเครื่องหมายการค้าและสปอนเซอร์ (Trademark Disclosure)
-- **เทคโนโลยี**: Object Detection (YOLOv8) + EasyOCR
-- **การทำงาน**: ตรวจหาโลโก้แบรนด์สินค้าที่อาจละเมิดลิขสิทธิ์ และตรวจสอบว่าคลิปที่มีสปอนเซอร์มีการแสดงคำเตือน `#PaidPartnership` หรือ `#โฆษณา` ถูกต้องตามกฎหมาย สคบ. หรือไม่
+## 2. มาตรการป้องกัน Data Leakage (Non-Negotiable ML Governance)
 
-### เสาหลักที่ 4: ตรวจสอบนโยบายชุมชนและความปลอดภัย (Community Standards)
-- **เทคโนโลยี**: OpenAI Whisper (Audio to Text) + RoBERTa Toxic Comment Classifier
-- **การทำงาน**: ถอดเสียงพูดในคลิปเป็น Text แล้วตรวจจับคำหยาบคาย, ข้อมูลหลอกลวง (Misinformation), หรือ Hate Speech
+การทำนายความเสี่ยงความล่าช้าจะไร้ความหมายเชิงวิชาการหากนำข้อมูลที่เกิดขึ้นหลังเวลาทำนาย (`T_predict`) เข้ามาเป็น Feature ระบบจึงบังคับใช้กฎควบคุมดังนี้:
 
+1. **Point-in-Time Snapshot (`T_predict`)**:
+   - ใช้เฉพาะ Feature ที่ทราบค่าแล้ว ณ เวลาที่ทำนาย ได้แก่ `task_type`, `priority`, `complexity`, `estimated_duration_hours`, `subtask_count`, `dependency_count`, `assignee_workload` (ณ เวลานั้น) และ `workflow_stage` (ณ เวลานั้น)
+   - **ห้ามเด็ดขาด**: `completed_at`, `actual_lead_time_days`, ยอดรวม `effort_time` หลังจบงาน, จำนวนรอบ `CHANGES_REQUESTED` ที่เกิดขึ้นหลัง `T_predict`
+2. **Chronological Train / Validation / Test Split**:
+   - แบ่งข้อมูลตามลำดับเวลา (ไม่ Random Shuffle ข้ามอนาคต) เพื่อให้การประเมินสะท้อนการใช้งานจริง
+3. **Real vs Synthetic Separation**:
+   - แยกระเบียนข้อมูลสังเคราะห์ (`is_synthetic = True`) ออกจากข้อมูลจริง (`is_synthetic = False`) ห้ามนำข้อมูลสังเคราะห์มาปนในชุด Test set ที่ใช้รายงานผลจริง
+4. **Workspace Consent & Isolation**:
+   - ห้ามนำข้อมูลข้าม Workspace มา Train รวมกันโดยไม่มีนโยบายความยินยอมและความเป็นส่วนตัวที่กำหนดไว้อย่างชัดเจน
+
+---
+
+## 3. โมเดลและเกณฑ์ประเมิน (Classification Pipeline)
+
+- **Baseline Classifier**: เปรียบเทียบกับ Majority / Stratified Baseline เสมอ
+- **Candidate Models**: Logistic Regression, Random Forest Classifier (`scikit-learn`)
+- **Metrics**: `Precision`, `Recall`, `F1-score`, `ROC-AUC` หรือ `PR-AUC` (เลือกใช้ให้เหมาะกับสัดส่วน Class Imbalance)
+- **Open Research Decisions**: นิยามเป็นทางการของ `Delay Label` (เช่น เสร็จหลัง `due_date` หรือเกิน `estimated_duration`) และนโยบาย Privacy ข้าม Workspace ต้องได้รับการยืนยันใน [ai-research-methodology.md](../ai-research-methodology.md) ก่อนเริ่ม Training รอบสุดท้าย
